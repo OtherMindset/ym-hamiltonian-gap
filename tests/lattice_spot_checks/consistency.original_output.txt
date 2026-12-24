@@ -1,0 +1,29 @@
+PASS FF32_0   NF= 6 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS FF33_0   NF= 9 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS FF43_0   NF=12 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS PF23_0   NF= 6 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS PF43_0   NF=12 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS ff10_0   NF= 2 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS ff11_0   NF= 4 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS ff20_0   NF= 4 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS ff21_0   NF= 8 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS ff22_0   NF=16 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS pf10_0   NF= 2 faces commute: max|[W_f,W_g]s| = 5.6e-17  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 0.0e+00
+PASS pf11_0   NF= 4 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS pf12_0   NF= 8 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS pf20_0   NF= 4 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS pf21_0   NF= 8 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS pf22_0   NF=16 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS t22_0    NF= 4 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 0.0e+00   <0|prod eta W|0> = +6.250000000000e-02, expected +6.250000000000e-02 (175 configurations, 0 s)
+PASS t22_1    NF= 4 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 0.0e+00   <0|prod eta W|0> = -6.250000000000e-02, expected -6.250000000000e-02 (175 configurations, 0 s)
+PASS t42_0    NF= 8 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16   <0|prod eta W|0> = +3.906250000000e-03, expected +3.906250000000e-03 (29375 configurations, 1 s)
+PASS t42_1    NF= 8 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16   <0|prod eta W|0> = -3.906250000000e-03, expected -3.906250000000e-03 (29375 configurations, 1 s)
+PASS t43_0    NF=12 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16   <0|prod eta W|0> = +2.441406250000e-04, expected +2.441406250000e-04 (5031250 configurations, 139 s)
+PASS t43_1    NF=12 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16   <0|prod eta W|0> = -2.441406250000e-04, expected -2.441406250000e-04 (5031250 configurations, 182 s)
+PASS t44_0    NF=16 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+PASS t44_1    NF=16 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16
+FAIL t33_0*   NF= 9 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16   <0|prod eta W|0> = -1.953125000000e-03, expected +1.953125000000e-03 (106250 configurations, 4 s)
+FAIL t33_1*   NF= 9 faces commute: max|[W_f,W_g]s| = 2.2e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16   <0|prod eta W|0> = +1.953125000000e-03, expected -1.953125000000e-03 (106250 configurations, 4 s)
+PASS t32_0*   NF= 6 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16   <0|prod eta W|0> = +1.562500000000e-02, expected +1.562500000000e-02 (2250 configurations, 0 s)
+PASS t52_0*   NF=10 faces commute: max|[W_f,W_g]s| = 1.1e-16  <W^2>-1: 0.0e+00  <W^4>-2: 0.0e+00  <W_fW_gW_fW_g>-1: 1.1e-16   <0|prod eta W|0> = +9.765625000000e-04, expected +9.765625000000e-04 (384375 configurations, 12 s)
+consistency verdict (files of the chain and extra tori): FAILURES

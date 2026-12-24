@@ -151,3 +151,25 @@ slightly shorter (0.5375, 0.5875) because every number is enclosed. Not packaged
 | Theorem 3 | no | no | no (by hand) | no | no |
 | Theorem 4a, 4b | no (2 x 2, 4 x 4 tori, boxes) | **yes** | yes (not carded here) | no | no |
 | Theorem 5 | corrected; rests on the corrected sign | not examined for this repository (P1's size-3 programs are not packaged) | yes | no | **yes** |
+
+## 4. What the rerun and audit of this round add, and what they do not (session R2; same model family)
+
+Reproducibility (REPRODUCE.md section 7): on the machine type of the original run the lattice files (24 of 24) and all
+trial-energy files (40 of 40) come out byte-identical from scratch; the level tables agree up to 10^-12 in a minority
+of entries (floating-point proposals of eigenvectors; both versions are certified by the same verifier); the cells
+are reproduced from the shipped inputs except the rectangle entry of cell 40 (shipped value weaker).
+
+Audit of the glue, as stated by its author (its report, section 3; none of this is independent verification):
+
+| item | verdict of the audit | not covered by it |
+|---|---|---|
+| trial energies (`rig.cpp`) against what the lemmas need | matches: operator, plaquette counts, units, the affine upper bound and the Temple inputs; directed rounding read line by line for the rigorous functions and tested (`tests/rounding/`) | part A of the program (no claim rests on it) |
+| level tables (`src/levels/`) | consistent with spot checks by other code (one plaquette by exact Sturm counts; ring and 2 x 2 torus by Ritz values, all sectors and twists) | the proofs of the four inequalities of my0ktuin-ec3t5v; `ver.c` line by line |
+| cells (`cell.py`, `levels.py`, `prop.py`) | re-derived: Temple with enclosures; the interpolation between couplings (Ky Fan, Tomic-Weyl, Hoelder) as coded; the gap from a time defect; the closing of the infimum over scales for strips, boxes and tori; the convexity rule F5 as used | Lemma F and rules E1-E8, the box lemma, rule E9 (not re-derived); the five closing constants were sampled numerically, not proved again |
+| last step | redone in exact rationals with the standard library (`src/final_check/`), including the 1 x 1 box | |
+| sign error on odd tori | shown not to enter: the tori of the chain have 4, 8, 12, 16 plaquettes; the sign test passes on the lattice files of the 2x2, 4x2, 4x3 tori and fails, as it must, on a 3x3 torus built by the same generator (`tests/lattice_spot_checks/`) | the 4 x 4 torus by that test (too large for it; its matrix elements are covered by `tests/matrix_elements/`) |
+| W1 | no program of the chain implements Lemma 5; the only round-2 data that enter are the start lists of `inputs/`, whose configurations are re-validated by `rig` and whose coefficients are only a starting point | |
+
+The label of Theorems 1 and 2 stays **PROVED-MODULO (a)-(e)**: hypothesis (c) has now been audited in part by a second
+session of the same model family, hypotheses (a) and (b) are untouched by this round, and nothing has been checked by
+another model family or by a person.

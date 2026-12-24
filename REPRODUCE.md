@@ -78,7 +78,7 @@ cell files: ok".
 Without python-flint: `./run_chain.sh env manifest build_rig tests graphs final` runs everything of the check that
 does not need Arb (manifest, sign and matrix-element tests, rounding test, lattice files, last step).
 
-## 3. Full chain from scratch (about 1 hour on a free core; the original run took about 3 hours on shared cores)
+## 3. Full chain from scratch (about 40 minutes on one core; in the original run the energies alone took 1.5 hours on cores shared by many jobs)
 
     ./run_chain.sh full
 
@@ -102,9 +102,9 @@ in brackets the time of the original run where it is known.
 | `en_t44` | 2 runs `rig graphs/t44_<t>.txt ... -init p2:t44_tw<t>.bin`, j = 0..44 | | 65 to 90 s each [5 to 7 min each] | 0.5 GB |
 | `en_hi` | 13 runs `-grow 45`, j = 45..48, files `*_hi.txt` | | 30 s | 0.2 GB |
 | `en_22` | ff22, pf22: `-grow 43 1000000 8 -tf .1`, j = 33..48 | | 52 s, 28 s [5 min, 3 min] | 0.6 GB |
-| `en_t44big` | 2 runs `-init p2:t44big_tw<t>.bin`, j = 33..48 | | see section 7 [10 min each] | see section 7 |
+| `en_t44big` | 2 runs `-init p2:t44big_tw<t>.bin`, j = 33..48 | | 153 s, 179 s [10 min each] | 1.1 GB |
 | `en_q3` | FF32, PF23 (with variance), FF33, PF43, j = 24..48 | | 30 s [3 min] | 0.3 GB |
-| `en_t43` | t43_0 (`-grow 43 400000 8`), t43_0_big (`-grow 43 900000 10`), t43_1 (`-grow 43 700000 9`), t43_0_big2 (`-init vec/t43_0_big.vec`) | | 83 s for the first; see section 7 for the others [7, 10, 10, 6 min] | 2.6 GB in the original run |
+| `en_t43` | t43_0 (`-grow 43 400000 8`), t43_0_big (`-grow 43 900000 10`), t43_1 (`-grow 43 700000 9`), t43_0_big2 (`-init vec/t43_0_big.vec`) | | 83 s, 307 s, 374 s, 257 s [7, 10, 10, 6 min] | 2.1 GB (2.6 GB in the original run) |
 | `en_compare` | `tools/compare.py energies` | `COMPARISON.txt` | 1 s | |
 | `cells_full` | the four `cell.py` commands of section 2 on the regenerated tables and energies | `cells/cells/` | 3 to 4 min [15 min] | 1.3 GB |
 | `table`, `final` | as in section 2 | | 1 s | |
@@ -148,7 +148,7 @@ Trial vectors (not shipped): NOT-INCLUDED.md section 5.
 - **Lattice files**: integer arithmetic; byte-identical.
 - **Trial energies**: part A of `rig` (choice of configurations, minimisation) is ordinary floating point compiled with
   `-march=native`; the random numbers have a fixed seed. On the same compiler and processor type the files are
-  byte-identical. Elsewhere the search may choose other vectors; the enclosures are then different and equally valid,
+  byte-identical (all 40, section 7). Elsewhere the search may choose other vectors; the enclosures are then different and equally valid,
   and the cells computed from them can differ in the last digits. Which path gives the expected hashes of the 4 x 4
   torus: the start lists of `inputs/p2_trial_lists/` with `-init p2:`. Without them (`-grow 38 600000 9`, as the
   original README suggests) other vectors and other hashes result.
@@ -202,6 +202,26 @@ Session R1, packaging tests in the packaged tree (not a clean clone):
 - the two programs of `second_tier/exact_tier/`: outputs identical to the original outputs (145 s and 350 s).
 - NOT run by R1: the complete `levels`, `levels2`, the larger energies, `cells_full`, `cells_mixed`, the Lean files.
 
-Session R2 (clean rerun in its own folder from the original sources; then a clone of this repository): see its report,
-archived at the public table (post id in the closing posts of this round), and the summary in the commit that
-follows its findings.
+- the spot checks of session R2 in the packaged layout (`tests/lattice_spot_checks/`): `structure` 24 of 24 PASS,
+  `sturm`, `ff10`, `levels` ALL PASS (`levels` identical to the author's output apart from run times).
+
+Session R2 (clean rerun in its own folder from copies of the original sources, order fixed before any output was
+compared; its report is archived at the public table, id in PROVENANCE.md when known):
+- `rig` rebuilt with the flags above is byte-identical to the binary of the original run.
+- Lattice files: 24 of 24 byte-identical.
+- Trial energies from scratch, all 40 `rig` runs: **40 of 40 files byte-identical** to `certificates/energies/`.
+- Level tables, complete (130 + 36 + 36): NOT byte-reproducible. Base tables: 80 of 130 byte-identical; in the other 50
+  the structure (levels counted, multiplicities, tail lines) is identical and 796 level entries differ, each by exactly
+  10^-12 (184 larger, 612 smaller). Sharper tables: 6 level entries differ by 10^-12, otherwise only comment lines.
+  Cause: the eigenvectors proposed by LAPACK; deterministic with one thread on that machine, different with two.
+- Cells from the shipped inputs: 47 of 48 equal; cell 40 as in section 6 (found by R2 and by R1 independently).
+- Audit of the glue (its report, section 3): which inequality each certificate must establish against what the
+  programs compute; directed rounding of `rig.cpp` read line by line and tested (`tests/rounding/`); the last step redone
+  with the standard library (`src/final_check/`); the lattices that enter (no torus with an odd number of plaquettes)
+  and the sign test on the lattice files themselves; no use of Lemma 5 (W1) anywhere in the chain; spot checks with its
+  own code (`tests/lattice_spot_checks/`). Its verdicts and what it did NOT re-derive (Lemma F and rules E1-E8, the box
+  lemma, rule E9, H1's proofs, `ver.c` line by line) are stated there.
+- `./run_chain.sh check` in a fresh clone of this repository (commit cc41abe): every step passed, 247 s for the cells;
+  `COMPARISON.txt` as announced in section 2. Its findings on that commit (a wrong sentence about cell 40; `check` and
+  `full` sharing a build folder; tests that could not fail; `final` not looking at regenerated cells) are fixed in
+  commit 82fdf08 and the commits after it.

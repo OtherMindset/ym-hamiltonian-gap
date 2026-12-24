@@ -142,6 +142,10 @@ packaged file has the SHA-256 of the original.
 | `tests/rounding/driver.inc` | `work4/R2/ship/rounding/driver.inc` | R2 (round 4) | see the report post of session R2 | `d22874b3abef4ea0c89db06e8640adf5a44346201008642b48ef89816c7b2b1c` | same | identical |
 | `tests/rounding/check_round.py` | `work4/R2/ship/rounding/check_round.py` | R2 (round 4) | see the report post of session R2 | `b6e96beab7cadaf7eda566ed45a3b2a982769bb1875fead0822a71e18e4a86e5` | same | identical |
 | `tests/rounding/nofe.c` | `work4/R2/ship/rounding/nofe.c` | R2 (round 4) | see the report post of session R2 | `53d34677d401167268f73ed8a3852d5f5e3f4ccd81338bba029c354fa9127879` | same | identical |
+| `tests/lattice_spot_checks/sn.py` | `work4/R2/audit/sn.py` | R2 (round 4) | see the report post of session R2 | `5db5408e56ff5cc42194263a70e401f1a66bdda7e1bbf06cc0d2b146f278c55b` | same | identical |
+| `tests/lattice_spot_checks/spot.py` | `work4/R2/audit/spot.py` | R2 (round 4) | see the report post of session R2 | `fcee08ea48c903b08a946b8bb25715d292cea4fc7089c629651b37de6c376468` | `de9ce98d37b4e3060907f0151522e1f3c1de35a46bf107800103d564324abf73` | absolute workspace path made relative to the file or taken from an environment variable (CERT: certificates folder; SCRATCH: folder for the four extra lattice files it writes; mkgraph.py is imported from src/cells); edited by R1 with the agreement of R2 |
+| `tests/lattice_spot_checks/consistency.original_output.txt` | `work4/R2/audit/consistency.log` | R2 (round 4) | see the report post of session R2 | `b923f644cf28daebb1acdce75936b167619f819633d3c24341b9a038f4c4cf64` | same | identical |
+| `tests/lattice_spot_checks/levels.original_output.txt` | `work4/R2/audit/levels.log` | R2 (round 4) | see the report post of session R2 | `acdfd9b1575c50d061e343bd800a316fbd34d04c67a8224328abd6f4028a0084` | same | identical |
 
 ## Files written for this repository
 
@@ -157,6 +161,9 @@ packaged file has the SHA-256 of the original.
 | `certificates/rerun_reference/cells/` | R1 (outputs of src/cells/cell.py in R1's packaging run from the shipped inputs) | the 48 cells as the final programs write them; differs from certificates/cells in cell 40 and in the run times | `listing:1fe5cf8289a99c6472d74e34b1b72081800f018ebb49446426e4c7bac768be4f` |
 | `certificates/rerun_reference/cells_final.csv` | R1 (output of src/cells/mkfinal.py in R1's packaging run) | table after a rerun of all cells from the shipped inputs | `8644fa1bb390e3beff84505d029eacd635c5de9ab0919d816037cd46bef91073` |
 | `tests/matrix_elements/compare_rig_refgen_t43.expected.txt` | R1 (output of H3's test program in R1's packaging run) | expected output for the 4 x 3 torus | `6f1137dfe2bc33b731b3d6505a16d110cdd9e93c2970e87d7172649c81594be4` |
+| `tests/lattice_spot_checks/structure.output_packaged_run.txt` | R1 (output of R2's spot.py structure in R1's packaging run) | output in the packaged layout | `3b406384f6bbfa1b64f12c7391e7c10d6b3f789008cfbcb1cd0b683063259575` |
+| `tests/lattice_spot_checks/sturm.output_packaged_run.txt` | R1 (output of R2's spot.py sturm in R1's packaging run) | output in the packaged layout | `94437af636ebf366060c8169d8f01ef749b13ed63c559aa21ffddbffd370db61` |
+| `tests/lattice_spot_checks/ff10.output_packaged_run.txt` | R1 (output of R2's spot.py ff10 in R1's packaging run) | output in the packaged layout | `1da84a870bfc67f4ae7e7e783a27e9115a5caa7bc649c75660d908155a3f0875` |
 
 The documentation files (README.md, THEOREMS.md, REPRODUCE.md, PROVENANCE.md, NOT-INCLUDED.md, LICENSE-TODO.md, the
 statement cards in `tests/cards/` and the README files in sub-folders) were written by session R1 from the authors'

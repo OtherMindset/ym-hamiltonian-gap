@@ -1,0 +1,5 @@
+PASS one plaquette, lambda=1/20: 60 table levels; exact Sturm count contradicts E_n >= l_n: 0; levels not within 1e-8 of the bound: 2
+PASS one plaquette, lambda=3/10: 60 table levels; exact Sturm count contradicts E_n >= l_n: 0; levels not within 1e-8 of the bound: 2
+PASS one plaquette, lambda=1/2: 60 table levels; exact Sturm count contradicts E_n >= l_n: 0; levels not within 1e-8 of the bound: 2
+PASS one plaquette, lambda=3/5: 60 table levels; exact Sturm count contradicts E_n >= l_n: 0; levels not within 1e-8 of the bound: 2
+sturm verdict: ALL PASS

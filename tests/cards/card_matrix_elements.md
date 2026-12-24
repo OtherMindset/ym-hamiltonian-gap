@@ -25,5 +25,9 @@ does not parse the upper-case names (FF32, FF33, PF23, PF43), so those four latt
 Added for this repository [run, R1, with the author's program]: the 4 x 3 torus in both twists, 29 510 and 29 483
 entries identical as signed rationals (`compare_rig_refgen_t43.expected.txt`).
 
+The four lattices not parsed by that test are covered by the structure and consistency checks of session R2
+(`tests/lattice_spot_checks/`), which also repeat the sign test on the tori 2x2, 4x2 and 4x3 from the lattice files
+themselves and show its failure on a 3x3 torus built by the same generator.
+
 Run for this repository: [run, R1] `haar_sign_test.py` and `compare_rig_refgen.py` give outputs identical to the
 expected files. Not rerun: `haar_test.py`, `count.py` (their original outputs are shipped beside them).

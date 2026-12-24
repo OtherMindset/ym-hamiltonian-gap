@@ -1,0 +1,8 @@
+free 2x1 box = theta graph (arcs of 3, 3 and 1 links). states with 8D <= 640: 437 (H1: 437)
+6j matrix symmetric: 0.0e+00; spectral radius of W_1+W_2 on the cutoff space (must be <= 4): 3.847512
+|entries|: max ||W_graph| - |W_6j|| = 3.33e-16
+PASS lambda=0.10  spectra 6j vs graph file: max diff 4.7e-13 | E0=0.386701978 E1=1.894120068 | H1 table (tables): E_n >= l_n violated 0 of 437, E0-l0=1.7e-12, E1-l1=2.4e-12 | H2 trial energy in [0.386701978, 0.386701978], minus E0: 3.9e-16 | true gap 1.5074 vs certified bound for all 1xN, N>=2: 0.20739
+PASS lambda=0.30  spectra 6j vs graph file: max diff 3.4e-13 | E0=1.082734529 E1=2.648625880 | H1 table (tables): E_n >= l_n violated 0 of 437, E0-l0=2.6e-12, E1-l1=2.6e-12 | H2 trial energy in [1.082734529, 1.082734529], minus E0: 4.9e-15 | true gap 1.5659 vs certified bound for all 1xN, N>=2: 0.20489
+PASS lambda=0.50  spectra 6j vs graph file: max diff 3.3e-13 | E0=1.686103235 E1=3.363395495 | H1 table (tables): E_n >= l_n violated 0 of 437, E0-l0=2.5e-12, E1-l1=2.2e-12 | H2 trial energy in [1.686103235, 1.686103235], minus E0: 1.1e-14 | true gap 1.6773 vs certified bound for all 1xN, N>=2: 0.18019
+PASS lambda=0.60  spectra 6j vs graph file: max diff 4.1e-13 | E0=1.958284932 E1=3.707611263 | H1 table (tables): E_n >= l_n violated 0 of 437, E0-l0=2.2e-12, E1-l1=2.6e-12 | H2 trial energy in [1.958284932, 1.958284932], minus E0: 1.6e-14 | true gap 1.7493 vs certified bound for all 1xN, N>=2: 0.16915
+ff10 verdict: ALL PASS

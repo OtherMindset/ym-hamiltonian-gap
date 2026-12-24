@@ -1,0 +1,25 @@
+PASS FF32_0   named free box 3x2: links 17 (file: 17), plaquettes 6 (file: 6), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS FF33_0   named free box 3x3: links 24 (file: 24), plaquettes 9 (file: 9), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS FF43_0   named free box 4x3: links 31 (file: 31), plaquettes 12 (file: 12), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS PF23_0   named ring x width 2x3: links 14 (file: 14), plaquettes 6 (file: 6), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS PF43_0   named ring x width 4x3: links 28 (file: 28), plaquettes 12 (file: 12), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS ff10_0   named free box 2x1: links 7 (file: 7), plaquettes 2 (file: 2), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS ff11_0   named free box 2x2: links 12 (file: 12), plaquettes 4 (file: 4), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS ff20_0   named free box 4x1: links 13 (file: 13), plaquettes 4 (file: 4), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS ff21_0   named free box 4x2: links 22 (file: 22), plaquettes 8 (file: 8), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS ff22_0   named free box 4x4: links 40 (file: 40), plaquettes 16 (file: 16), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS pf10_0   named ring x width 2x1: links 6 (file: 6), plaquettes 2 (file: 2), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS pf11_0   named ring x width 2x2: links 10 (file: 10), plaquettes 4 (file: 4), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS pf12_0   named ring x width 2x4: links 18 (file: 18), plaquettes 8 (file: 8), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS pf20_0   named ring x width 4x1: links 12 (file: 12), plaquettes 4 (file: 4), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS pf21_0   named ring x width 4x2: links 20 (file: 20), plaquettes 8 (file: 8), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS pf22_0   named ring x width 4x4: links 36 (file: 36), plaquettes 16 (file: 16), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS t22_0    named torus 2x2: links 8 (file: 8), plaquettes 4 (file: 4), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS t22_1    named torus 2x2: links 8 (file: 8), plaquettes 4 (file: 4), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 1
+PASS t42_0    named torus 4x2: links 16 (file: 16), plaquettes 8 (file: 8), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS t42_1    named torus 4x2: links 16 (file: 16), plaquettes 8 (file: 8), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 1
+PASS t43_0    named torus 4x3: links 24 (file: 24), plaquettes 12 (file: 12), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS t43_1    named torus 4x3: links 24 (file: 24), plaquettes 12 (file: 12), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 1
+PASS t44_0    named torus 4x4: links 32 (file: 32), plaquettes 16 (file: 16), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 0
+PASS t44_1    named torus 4x4: links 32 (file: 32), plaquettes 16 (file: 16), links per plaquette [4], plaquettes per link <= 2, dual multigraph spectrum distance 0.0e+00, faces with eta=-1: 1
+structure verdict: ALL PASS

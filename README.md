@@ -49,7 +49,8 @@ check, not independent verification. Nobody outside that family and no person ha
 ## Quick start
 
     ./run_chain.sh check     # about 5 minutes: tests, graph files, all 48 cells from the shipped certificates
-    ./run_chain.sh full      # 1 to 3 hours: level tables, trial energies, cells, from scratch
+    ./run_chain.sh full      # about 40 minutes: level tables, trial energies, cells, from scratch
+    ./run_chain.sh noavx     # the same with the shipped level tables, for processors without AVX-512
 
 `check` needs python3 with numpy, scipy and python-flint, and g++. The last step (`final`) needs the Python standard
 library only. `full` needs in addition gcc, xz and a processor with AVX-512. Details: REPRODUCE.md.

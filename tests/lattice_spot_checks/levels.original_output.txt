@@ -1,0 +1,29 @@
+PASS r2 twist 0 flux (0,) (table sector 0, tables) 8D<=160: 1415 states | lambda=0.30 Ritz_n >= l_n violated 0 of 1415; Ritz0-l0=8.11e-12 Ritz1-l1=1.55e-11; smallest Ritz_n-l_n=8.11e-12 | 1 s
+PASS r2 twist 0 flux (0,) (table sector 0, tables) 8D<=160: 1415 states | lambda=0.60 Ritz_n >= l_n violated 0 of 1415; Ritz0-l0=3.78e-10 Ritz1-l1=1.07e-08; smallest Ritz_n-l_n=3.78e-10 | 1 s
+PASS r2 twist 0 flux (1,) (table sector 1, tables) 8D<=160: 1370 states | lambda=0.30 Ritz_n >= l_n violated 0 of 1370; Ritz0-l0=1.01e-11 Ritz1-l1=7.81e-12; smallest Ritz_n-l_n=7.81e-12 | 1 s
+PASS r2 twist 0 flux (1,) (table sector 1, tables) 8D<=160: 1370 states | lambda=0.60 Ritz_n >= l_n violated 0 of 1370; Ritz0-l0=3.48e-09 Ritz1-l1=7.68e-10; smallest Ritz_n-l_n=7.68e-10 | 1 s
+PASS t22 twist 0 flux (0, 0) (table sector 00, tables) 8D<=56: 2093 states | lambda=0.25 Ritz_n >= l_n violated 0 of 2093; Ritz0-l0=4.24e-05 Ritz1-l1=1.00e-03; smallest Ritz_n-l_n=4.24e-05 | 3 s
+PASS t22 twist 0 flux (0, 0) (table sector 00, tables2) 8D<=56: 2093 states | lambda=0.50 Ritz_n >= l_n violated 0 of 2093; Ritz0-l0=1.88e-03 Ritz1-l1=1.40e-02; smallest Ritz_n-l_n=1.88e-03 | 4 s
+PASS t22 twist 0 flux (0, 0) (table sector 00, tables2) 8D<=56: 2093 states | lambda=0.60 Ritz_n >= l_n violated 0 of 2093; Ritz0-l0=7.73e-03 Ritz1-l1=4.24e-02; smallest Ritz_n-l_n=7.73e-03 | 5 s
+PASS t22 twist 1 flux (0, 0) (table sector 00, tables) 8D<=56: 2093 states | lambda=0.25 Ritz_n >= l_n violated 0 of 2093; Ritz0-l0=3.77e-05 Ritz1-l1=5.08e-04; smallest Ritz_n-l_n=3.77e-05 | 2 s
+PASS t22 twist 1 flux (0, 0) (table sector 00, tables2) 8D<=56: 2093 states | lambda=0.50 Ritz_n >= l_n violated 0 of 2093; Ritz0-l0=1.44e-03 Ritz1-l1=6.05e-03; smallest Ritz_n-l_n=1.44e-03 | 3 s
+PASS t22 twist 1 flux (0, 0) (table sector 00, tables2) 8D<=56: 2093 states | lambda=0.60 Ritz_n >= l_n violated 0 of 2093; Ritz0-l0=5.77e-03 Ritz1-l1=1.86e-02; smallest Ritz_n-l_n=5.77e-03 | 4 s
+PASS t22 twist 0 flux (0, 1) (table sector 01, tables) 8D<=52: 1380 states | lambda=0.25 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=3.84e-04 Ritz1-l1=2.14e-04; smallest Ritz_n-l_n=2.14e-04 | 2 s
+PASS t22 twist 0 flux (0, 1) (table sector 01, tables2) 8D<=52: 1380 states | lambda=0.50 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=6.13e-03 Ritz1-l1=3.73e-03; smallest Ritz_n-l_n=3.73e-03 | 2 s
+PASS t22 twist 0 flux (0, 1) (table sector 01, tables2) 8D<=52: 1380 states | lambda=0.60 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=1.95e-02 Ritz1-l1=1.22e-02; smallest Ritz_n-l_n=1.22e-02 | 2 s
+PASS t22 twist 0 flux (1, 0) (table sector 01, tables) 8D<=52: 1380 states | lambda=0.25 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=3.84e-04 Ritz1-l1=2.14e-04; smallest Ritz_n-l_n=2.14e-04 | 2 s
+PASS t22 twist 0 flux (1, 0) (table sector 01, tables2) 8D<=52: 1380 states | lambda=0.50 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=6.13e-03 Ritz1-l1=3.73e-03; smallest Ritz_n-l_n=3.73e-03 | 2 s
+PASS t22 twist 0 flux (1, 0) (table sector 01, tables2) 8D<=52: 1380 states | lambda=0.60 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=1.95e-02 Ritz1-l1=1.22e-02; smallest Ritz_n-l_n=1.22e-02 | 2 s
+PASS t22 twist 0 flux (1, 1) (table sector 11, tables) 8D<=52: 1524 states | lambda=0.25 Ritz_n >= l_n violated 0 of 1524; Ritz0-l0=2.52e-04 Ritz1-l1=6.96e-04; smallest Ritz_n-l_n=1.05e-04 | 2 s
+PASS t22 twist 0 flux (1, 1) (table sector 11, tables2) 8D<=52: 1524 states | lambda=0.50 Ritz_n >= l_n violated 0 of 1524; Ritz0-l0=5.65e-03 Ritz1-l1=1.11e-02; smallest Ritz_n-l_n=3.44e-03 | 2 s
+PASS t22 twist 0 flux (1, 1) (table sector 11, tables2) 8D<=52: 1524 states | lambda=0.60 Ritz_n >= l_n violated 0 of 1524; Ritz0-l0=1.79e-02 Ritz1-l1=3.34e-02; smallest Ritz_n-l_n=1.22e-02 | 3 s
+PASS t22 twist 1 flux (0, 1) (table sector 01, tables) 8D<=52: 1380 states | lambda=0.25 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=2.50e-04 Ritz1-l1=2.50e-04; smallest Ritz_n-l_n=2.50e-04 | 2 s
+PASS t22 twist 1 flux (0, 1) (table sector 01, tables2) 8D<=52: 1380 states | lambda=0.50 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=3.41e-03 Ritz1-l1=3.41e-03; smallest Ritz_n-l_n=3.41e-03 | 2 s
+PASS t22 twist 1 flux (0, 1) (table sector 01, tables2) 8D<=52: 1380 states | lambda=0.60 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=1.06e-02 Ritz1-l1=1.06e-02; smallest Ritz_n-l_n=1.06e-02 | 2 s
+PASS t22 twist 1 flux (1, 0) (table sector 01, tables) 8D<=52: 1380 states | lambda=0.25 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=2.50e-04 Ritz1-l1=2.50e-04; smallest Ritz_n-l_n=2.50e-04 | 2 s
+PASS t22 twist 1 flux (1, 0) (table sector 01, tables2) 8D<=52: 1380 states | lambda=0.50 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=3.41e-03 Ritz1-l1=3.41e-03; smallest Ritz_n-l_n=3.41e-03 | 2 s
+PASS t22 twist 1 flux (1, 0) (table sector 01, tables2) 8D<=52: 1380 states | lambda=0.60 Ritz_n >= l_n violated 0 of 1380; Ritz0-l0=1.06e-02 Ritz1-l1=1.06e-02; smallest Ritz_n-l_n=1.06e-02 | 2 s
+PASS t22 twist 1 flux (1, 1) (table sector 11, tables) 8D<=52: 1524 states | lambda=0.25 Ritz_n >= l_n violated 0 of 1524; Ritz0-l0=2.27e-04 Ritz1-l1=2.27e-04; smallest Ritz_n-l_n=2.27e-04 | 2 s
+PASS t22 twist 1 flux (1, 1) (table sector 11, tables2) 8D<=52: 1524 states | lambda=0.50 Ritz_n >= l_n violated 0 of 1524; Ritz0-l0=4.81e-03 Ritz1-l1=4.81e-03; smallest Ritz_n-l_n=4.81e-03 | 3 s
+PASS t22 twist 1 flux (1, 1) (table sector 11, tables2) 8D<=52: 1524 states | lambda=0.60 Ritz_n >= l_n violated 0 of 1524; Ritz0-l0=1.52e-02 Ritz1-l1=1.52e-02; smallest Ritz_n-l_n=1.52e-02 | 3 s
+levels verdict: ALL PASS
