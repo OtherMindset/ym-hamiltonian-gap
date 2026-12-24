@@ -177,3 +177,7 @@ The licence files (`LICENSE`, `LICENSE-CC-BY-4.0`, `LICENSING.md`) were added on
 by the coordinating session. They replace R1's placeholder `LICENSE-TODO.md`. `LICENSE` and `LICENSE-CC-BY-4.0` are
 the standard texts of the MIT License and of the Creative Commons Attribution 4.0 International Public License. The
 same commit changed one row of the layout table in README.md and this paragraph; no other file was touched.
+
+On 24 December 2026 the coordinating session corrected four points of THEOREMS.md and of two statement cards
+(`tests/cards/card_levels.md`, `tests/cards/card_propagation.md`) after a referee reading of the paper draft; they are
+listed in THEOREMS.md under "Remarks on the chain". No program, certificate or input was changed.

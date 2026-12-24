@@ -10,7 +10,7 @@ log sum_{n >= NLEV} exp(-t E_n) <= the bound of that line. Optional R line: a ve
 |---|---|
 | operator | K = (1/2) sum_e C_e + lambda sum_p (2 - s_p tr U_p), s_p = -1 on one plaquette if TWIST 1, else +1 [read: `run.py`, FORMAT.md] |
 | coupling | lambda = k/20 exactly (rational), k = 0..12 [read] |
-| lattices | `p1`: one plaquette, class functions; `r2`: ring of 2 plaquettes with free rims; `t22`: periodic 2 x 2 torus; `ff10`: free 2 x 1 box (extra, not read by `cell.py` as a level table) [read: `gen.py`] |
+| lattices | `p1`: one plaquette, class functions; `r2`: ring of 2 plaquettes with free rims; `t22`: periodic 2 x 2 torus; `ff10`: free 2 x 1 box (read by `cell.py`, line 114, as the level table of the free 2 x 1 box; corrected on 24 December 2026, an earlier version of this card said it was not read). The propagation does not read the `p1` tables: it computes its own one-plaquette bounds (`levels.py`, `onepl`) [read: `gen.py`] |
 | multigraph? | yes for `r2` (the two plaquettes share two links) and `t22` (side 2: neighbouring plaquettes share two links, each plaquette meets itself around the torus). The matrix elements used there are those of H3's Theorem 2; Theorem 4 (a plaquette running twice through a link, side 1) is not needed [author H3] |
 | sectors | `p1`: "0"; `r2`: "0", "1" = parity of the flux around the ring; `t22`: "00", "01", "11" = parities of the two fluxes ("10" equals "01" by the reflection x <-> y, which maps the twisted plaquette to itself; no file) [read: FORMAT.md] |
 | twists | 0 and 1 on `t22`; only 0 on `p1`, `r2`, `ff10` (free boxes and the ring with free rims: the sign can be removed by a link flip) [author] |
