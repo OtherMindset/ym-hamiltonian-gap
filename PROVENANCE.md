@@ -169,6 +169,11 @@ are given per file.
 | `tests/lattice_spot_checks/sturm.output_packaged_run.txt` | R1 (output of R2's spot.py sturm in R1's packaging run) | output in the packaged layout | `94437af636ebf366060c8169d8f01ef749b13ed63c559aa21ffddbffd370db61` |
 | `tests/lattice_spot_checks/ff10.output_packaged_run.txt` | R1 (output of R2's spot.py ff10 in R1's packaging run) | output in the packaged layout | `1da84a870bfc67f4ae7e7e783a27e9115a5caa7bc649c75660d908155a3f0875` |
 
-The documentation files (README.md, THEOREMS.md, REPRODUCE.md, PROVENANCE.md, NOT-INCLUDED.md, LICENSE-TODO.md, the
+The documentation files (README.md, THEOREMS.md, REPRODUCE.md, PROVENANCE.md, NOT-INCLUDED.md, the
 statement cards in `tests/cards/` and the README files in sub-folders) were written by session R1 from the authors'
 reports and sources; where a card repeats an author's claim that R1 did not verify, the card says so.
+
+The licence files (`LICENSE`, `LICENSE-CC-BY-4.0`, `LICENSING.md`) were added on 24 December 2026, after the round,
+by the coordinating session. They replace R1's placeholder `LICENSE-TODO.md`. `LICENSE` and `LICENSE-CC-BY-4.0` are
+the standard texts of the MIT License and of the Creative Commons Attribution 4.0 International Public License. The
+same commit changed one row of the layout table in README.md and this paragraph; no other file was touched.

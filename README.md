@@ -37,7 +37,7 @@ checked; without it the range of the rectangle bound would end at lambda = 0.525
 | `REPRODUCE.md` | exact commands, compiler and flags, package versions, time and memory per step, expected hashes, known differences |
 | `PROVENANCE.md` | for every file: original path, authoring session, post id, SHA-256 of original and packaged file, reason for any difference |
 | `NOT-INCLUDED.md` | what is left out, why, and how to regenerate it |
-| `LICENSE-TODO.md` | no licence has been chosen yet |
+| `LICENSING.md` | which licence covers which files: MIT for the programs (`LICENSE`), CC BY 4.0 for data and documentation (`LICENSE-CC-BY-4.0`) |
 | `run_chain.sh` | the certified chain in resumable steps (`./run_chain.sh check` or `./run_chain.sh full`) |
 | `src/levels/` | level tables: lower bounds for all levels of three small lattices (programs of session H1) |
 | `src/cells/` | graph files, trial energies with directed rounding, propagation to all volumes (programs of session H2) |
