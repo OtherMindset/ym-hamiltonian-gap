@@ -15,7 +15,7 @@ session of the same model family, not independent verification).
 |---|---|
 | `card_levels.md` | `src/levels/gen.py`, `run.py`, `ver.c`, `merge2.py` |
 | `card_mkgraph.md` | `src/cells/mkgraph.py` with `src/lib/` |
-| `card_rig.md` | `src/cells/rig.cpp` |
+| `card_rig.md` | `src/cells/rig.cpp`, `tests/rounding/` |
 | `card_propagation.md` | `src/cells/prop.py`, `levels.py`, `cell.py`, `mkfinal.py` |
 | `card_checks.md` | `src/cells/check_small.py`, `src/cells/verifier/`, `src/levels/checks/` |
 | `card_matrix_elements.md` | `src/matrix_elements/`, `tests/sign_test/`, `tests/matrix_elements/` |

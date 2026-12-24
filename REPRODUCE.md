@@ -27,7 +27,7 @@ model family that wrote the programs: these are reproducibility checks, not inde
 | `manifest` | `sha256sum` | no | no | no | yes (no Python at all) |
 | `build_rig`, `en_*` | `rig.cpp` | no | no | g++ | (no Python at all) |
 | `build_ver` | `ver.c` | no | no | gcc, AVX-512 | (no Python at all) |
-| `tests` | `haar_sign_test.py`, `compare_rig_refgen.py` | no | numpy, scipy | g++ | no |
+| `tests` | `haar_sign_test.py`, `compare_rig_refgen.py`, `tests/rounding/run.sh` | no | numpy, scipy (the rounding test: none) | g++, gcc, objdump | no |
 | `graphs` | `mkgraph.py` | no | numpy, scipy | no | no |
 | `levels`, `levels2` | `run.py`, `merge2.py` | **yes (0.9.0)** | yes | (uses `ver`) | no |
 | `cells_check`, `cells_full` | `cell.py`, `levels.py`, `prop.py` | **yes (0.9.0)** | numpy | no | no |
@@ -55,7 +55,7 @@ modules; `run_chain.sh` sets `PYTHONPATH` for the steps concerned, and so must a
 | `env` | prints versions | 1 s | |
 | `manifest` | `sha256sum -c certificates/MANIFEST.sha256` | 1 s | |
 | `build_rig` | compiles `rig` (only for the matrix-element test) | 3 s | 0.2 GB |
-| `tests` | sign test, matrix elements of `rig.cpp` against the exact generator | 20 s | |
+| `tests` | sign test; matrix elements of `rig.cpp` against the exact generator; rounding test of `rig.cpp` | 30 s | |
 | `graphs` | `mkgraph.py`, compared byte for byte with `certificates/graphs/` (strictly) | 1 s | |
 | `cells_check` | all 48 cells with `cell.py` from `certificates/energies/` and `certificates/level_tables/` | 3 to 4 min | 1.3 GB |
 | `table` | `mkfinal.py` | 1 s | |
@@ -69,8 +69,9 @@ Expected result: `build/COMPARISON.txt` says
     compare bytes: 0 of 1 byte-identical ...                         (cells_final.csv against the original: the line of cell 40)
     compare bytes: 1 of 1 byte-identical ...                         (cells_final.csv against certificates/rerun_reference)
 
-and the step `final` ends with "all ten range statements of THEOREMS.md (Theorems 1 and 2) follow from the cell
-files: ok".
+the step `tests` prints `ROUNDING TEST: ALL PASS`, and the step `final` prints `VERDICT: ALL CHECKS PASSED` twice
+(shipped cells, rerun cells) and ends with "all ten range statements of THEOREMS.md (Theorems 1 and 2) follow from the
+cell files: ok".
 
 ## 3. Full chain from scratch (about 1 hour on a free core; the original run took about 3 hours on shared cores)
 
@@ -176,6 +177,12 @@ Session R1, packaging tests in the packaged tree (not a clean clone):
 - dry run of all energy steps with a stand-in for `rig` that only records its arguments: the 40 `rig` command lines of
   `run_chain.sh` are identical to the 40 of session R2's rerun queue (which were taken from the original scripts
   independently).
+- `./run_chain.sh check` in a fresh clone of the first commit: exactly the expected output of section 2; 306 s with the
+  second core busy.
+- `tests` with the rounding test of session R2: `PASS 1` to `PASS 4` (84 096 cases with FE_UPWARD, all enclosures
+  hold; 52 151 violations without the rounding mode; 0 fused multiply-add instructions in the `rig` binary).
+- `final` with `src/final_check/final_check.py` of session R2: `VERDICT: ALL CHECKS PASSED` on the shipped cells and
+  on the rerun cells.
 - NOT run by R1: `levels`, `levels2`, the larger energies, `cells_full`, the Lean files, the second tier.
 
 Session R2 (clean rerun in its own folder from the original sources; then a clone of this repository): see its report,

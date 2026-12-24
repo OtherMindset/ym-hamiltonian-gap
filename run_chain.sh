@@ -55,7 +55,9 @@ s_tests(){
   NB_H2="$BUILD/nb_h2" GRAPHS="$ROOT/certificates/graphs" $PY "$ROOT/tests/matrix_elements/compare_rig_refgen.py" t43_0 t43_1 > "$BUILD/log/compare_rig_refgen_t43.out"
   cmp "$BUILD/log/compare_rig_refgen_t43.out" "$ROOT/tests/matrix_elements/compare_rig_refgen_t43.expected.txt" && echo "matrix elements of rig.cpp = generator on the 4x3 torus, both twists: output identical to the expected file"
   # 3. directed rounding (present from the commit that adds tests/rounding)
-  if [ -x "$ROOT/tests/rounding/run.sh" ]; then "$ROOT/tests/rounding/run.sh" "$BUILD/rounding"; fi
+  # (session R2): the interval primitives are cut out of rig.cpp, compiled with the certified flags and compared with exact rationals;
+  # the same binary without the rounding mode must FAIL; the real rig must refuse to run when fesetround is ignored. Needs g++, gcc, objdump.
+  bash "$ROOT/tests/rounding/run.sh" "$BUILD/rounding" "$ROOT/src/cells/rig.cpp" "$H2_WORK/rig" "$ROOT/certificates/graphs/ff10_0.txt"
 }
 s_graphs(){ $PY "$ROOT/src/cells/mkgraph.py"; $PY "$ROOT/tools/compare.py" bytes "$H2_WORK/graphs" "$ROOT/certificates/graphs"; }
 
@@ -121,8 +123,10 @@ s_table(){ cp -f "$ROOT/src/cells/posts/final.md" "$H2_WORK/posts/final.md"
   $PY "$ROOT/tools/compare.py" bytes "$H2_WORK/posts/cells_final.csv" "$ROOT/certificates/cells_final.csv"
   $PY "$ROOT/tools/compare.py" bytes "$H2_WORK/posts/cells_final.csv" "$ROOT/certificates/rerun_reference/cells_final.csv"; }
 s_manifest(){ ( cd "$ROOT/certificates" && sha256sum -c --quiet MANIFEST.sha256 && echo "certificates/MANIFEST.sha256: all files match" ); }
-s_final(){ if [ -e "$ROOT/src/final_check/final_check.py" ]; then $PY "$ROOT/src/final_check/final_check.py" "$ROOT/certificates"; else echo "src/final_check/final_check.py not present in this commit"; fi
-  $PY "$ROOT/tools/export_exact.py" --check "$ROOT/certificates"; }
+s_final(){ # Python standard library only
+  $PY "$ROOT/src/final_check/final_check.py" "$ROOT/certificates"                    # session R2: statements from the shipped cells; 1x1 box; constants
+  $PY "$ROOT/src/final_check/final_check.py" "$ROOT/certificates/rerun_reference"    # the same on the rerun cells (cell 40 = 0.02105)
+  $PY "$ROOT/tools/export_exact.py" --check "$ROOT/certificates"; }                  # session R1: tables agree with the cells; ten range statements
 
 run(){ case "$1" in
   env) step env s_env;; manifest) step manifest s_manifest;; build_rig) step build_rig s_build_rig;; build_ver) step build_ver s_build_ver;;
