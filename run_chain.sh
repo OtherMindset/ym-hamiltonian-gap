@@ -86,7 +86,7 @@ s_en_med(){ # runmed.sh
 s_en_t44(){ # run44.sh
   for t in 0 1; do echo "== t44_$t"; rig graphs/t44_$t.txt energies/t44_$t.txt 80 $J44 -init p2:"$P2_LISTS"/t44_tw$t.bin -save vec/t44_$t.vec; done; }
 s_en_hi(){ # runq2.sh, first part
-  r(){ echo "== $1 $2"; rig graphs/$1.txt energies/$1_hi.txt 80 45,46,47,48 -grow 45 $2 $3 -tf $5 -var -lg $4 -save vec/$1_hi.vec | grep -v grow; }
+  r(){ echo "== $1 $2"; rig graphs/$1.txt energies/$1_hi.txt 80 45,46,47,48 -grow 45 $2 $3 -tf $5 -var -lg $4 -save vec/$1_hi.vec | { grep -v grow || true; }; }
   for s in t22_0 t22_1 ff10_0 pf10_0 ff11_0 ff20_0 pf11_0 pf20_0; do r $s 60000 9 4 .03; done
   r t42_0 90000 8 4 .1; r t42_1 90000 8 4 .1; r pf21_0 80000 8 4 .1; r ff21_0 80000 8 4 .1; r pf12_0 100000 8 4 .1; }
 s_en_22(){ # runq2.sh, second part
@@ -94,7 +94,7 @@ s_en_22(){ # runq2.sh, second part
 s_en_t44big(){ # runq2.sh (twist 0) and runq4.sh (twist 1), same command
   for t in 0 1; do echo "== t44big_$t"; rig graphs/t44_$t.txt energies/t44_${t}_big.txt 80 $J33 -init p2:"$P2_LISTS"/t44big_tw$t.bin -save vec/t44_${t}_big.vec; done; }
 s_en_q3(){ # runq3.sh without its last job (FF43_0), which was stopped in the original run and left no file
-  r(){ echo "== $1 $2"; rig graphs/$1.txt energies/$1.txt 80 $J24 -grow 43 $2 $3 -tf .1 $5 -lg $4 -save vec/$1.vec; }
+  r(){ echo "== $1 $2"; rig graphs/$1.txt energies/$1.txt 80 $J24 -grow 43 $2 $3 -tf .1 ${5:-} -lg $4 -save vec/$1.vec; }
   r FF32_0 80000 8 6 -var; r PF23_0 80000 8 6 -var; r FF33_0 800000 8 5; r PF43_0 700000 8 5; }
 s_en_t43(){ # runq4.sh (first job), runq5.sh, runq7.sh
   rig graphs/t43_0.txt energies/t43_0.txt 80 $J32 -grow 43 400000 8 -tf .1 -var -lg 3 -save vec/t43_0.vec

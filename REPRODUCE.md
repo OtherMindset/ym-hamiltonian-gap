@@ -173,6 +173,9 @@ Session R1, packaging tests in the packaged tree (not a clean clone):
 - `./run_chain.sh en_small`: the 8 small energy files byte-identical to the shipped ones.
 - `check_small.py t22_0 20 ff11_0 12 pf10_0 30` on the regenerated vectors: N, D, W inside, V below its bound.
 - matrix elements of `rig.cpp` against the exact generator on the 4 x 3 torus, both twists: identical.
+- dry run of all energy steps with a stand-in for `rig` that only records its arguments: the 40 `rig` command lines of
+  `run_chain.sh` are identical to the 40 of session R2's rerun queue (which were taken from the original scripts
+  independently).
 - NOT run by R1: `levels`, `levels2`, the larger energies, `cells_full`, the Lean files, the second tier.
 
 Session R2 (clean rerun in its own folder from the original sources; then a clone of this repository): see its report,
