@@ -13,7 +13,7 @@ session of the same model family, not independent verification).
 
 | card | programs |
 |---|---|
-| `card_levels.md` | `src/levels/gen.py`, `run.py`, `ver.c`, `merge2.py` |
+| `card_levels.md` | `src/levels/gen.py`, `run.py`, `ver.c`, `merge2.py`; `tests/ver_test/` |
 | `card_mkgraph.md` | `src/cells/mkgraph.py` with `src/lib/` |
 | `card_rig.md` | `src/cells/rig.cpp`, `tests/rounding/` |
 | `card_propagation.md` | `src/cells/prop.py`, `levels.py`, `cell.py`, `mkfinal.py` |

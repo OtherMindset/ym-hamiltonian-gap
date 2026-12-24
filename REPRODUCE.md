@@ -203,6 +203,7 @@ Session R1, packaging tests in the packaged tree (not a clean clone):
 - the steps `graphs en_compare cells_mixed table final` in a build folder into which the 40 energy files regenerated
   by session R2 had been copied (a stand-in for the steps `en_*`): 40 of 40 energies identical, cells 47 of 48 against
   the shipped ones and 48 of 48 against `rerun_reference`, last step passes on all three cell sets; 226 s.
+- `tests/ver_test/test_ver.py` of session R2 on the `ver` built by `run_chain.sh`: 40 of 40 instances, no failure.
 - NOT run by R1: the complete `levels`, `levels2`, the larger energies (`en_med` ... `en_t43`), `cells_full`, the modes
   `full` and `noavx` from end to end, the Lean files.
 
@@ -219,12 +220,13 @@ compared; its report is archived at the public table, id in PROVENANCE.md when k
   10^-12 (184 larger, 612 smaller). Sharper tables: 6 level entries differ by 10^-12, otherwise only comment lines.
   Cause: the eigenvectors proposed by LAPACK; deterministic with one thread on that machine, different with two.
 - Cells from the shipped inputs: 47 of 48 equal; cell 40 as in section 6 (found by R2 and by R1 independently).
-- Audit of the glue (its report, section 3): which inequality each certificate must establish against what the
-  programs compute; directed rounding of `rig.cpp` read line by line and tested (`tests/rounding/`); the last step redone
-  with the standard library (`src/final_check/`); the lattices that enter (no torus with an odd number of plaquettes)
-  and the sign test on the lattice files themselves; no use of Lemma 5 (W1) anywhere in the chain; spot checks with its
-  own code (`tests/lattice_spot_checks/`). Its verdicts and what it did NOT re-derive (Lemma F and rules E1-E8, the box
-  lemma, rule E9, H1's proofs, `ver.c` line by line) are stated there.
+- Audit of the glue: the exact list of what was re-derived, what was only compared with the lemma statements, what
+  was read line by line and what was NOT covered is in THEOREMS.md section 4, in the author's words. Shipped parts of
+  it: `tests/rounding/` (directed rounding of `rig.cpp`), `tests/ver_test/` (the verifier `ver` of the level tables
+  against exact rationals), `src/final_check/` (the last step with the standard library),
+  `tests/lattice_spot_checks/` (lattice files, level tables, one free box, sign test with its own code).
+- The compiled `ver` is byte-identical to the binary of the original run (SHA-256 `9aad41b2...d22b19`; the same hash
+  came out of the packaged build of session R1).
 - **An inequality used by the programs and stated by no lemma post: rho_f <= 1** (THEOREMS.md, hypothesis (f); post
   my0yyx0e-lstcv9). With the bound removed from copies of `prop.py` and `cell.py`, a rerun of all 48 cells from the
   shipped inputs leaves cells 0-38 and all torus entries unchanged, but gives 0.01222 instead of 0.01342 in cell 41

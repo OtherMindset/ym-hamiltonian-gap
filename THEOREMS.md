@@ -174,19 +174,36 @@ trial-energy files (40 of 40) come out byte-identical from scratch; the level ta
 of entries (floating-point proposals of eigenvectors; both versions are certified by the same verifier); the cells
 are reproduced from the shipped inputs except the rectangle entry of cell 40 (shipped value weaker).
 
-Audit of the glue, as stated by its author (its report, section 3; none of this is independent verification):
+Audit of the glue, as listed by its author (session R2; none of this is independent verification, and the word
+"audited" below always means exactly this list):
 
-| item | verdict of the audit | not covered by it |
+- **Re-derived by R2:** Temple's inequality with enclosures; the interpolation between couplings (Ky Fan, Tomic-Weyl,
+  Hoelder for the tails, and the replacement of the two lowest levels) as coded in `levels.py`; the gap from a time
+  defect (with the condition d < log 2); the closing of the infimum over scales for strips, boxes and tori; rule F5 as
+  used in `convexL`/`oddU`; the chord rule in a free width with its extra term and the coverage of all lengths by the
+  six families as coded in `allrect`; the telescoping of Delta and the conversion between ordinary and centre-averaged
+  quantities.
+- **Compared with the statement, not re-proved:** rules E1-E8 of `prop.py` against items 1-5 of Lemma F
+  (my0513b5-2wtzbq), and the base case in `setbase` against the definitions of Zhat[f]: the code implements those
+  items, PLUS the a-priori bound rho_f <= 1, which no post stated (hypothesis (f)). Rule E9: the code agrees with the
+  description in the author's report; the positivity structure it rests on was not re-proved.
+- **Read line by line and tested:** the rigorous functions of `rig.cpp` (`tests/rounding/`); `ver.c` (every arithmetic
+  instruction that enters a bound has embedded upward rounding: 85 such instructions in the binary, none without;
+  tested against exact rationals on 40 random instances, `tests/ver_test/`).
+- **NOT re-derived:** items 1-5 of Lemma F themselves, the Fact, the box lemma, Fact A, the proofs behind the level
+  tables (minorant, Schur complement, tail). **Not read line by line:** `gen.py`, `run.py` (the Python side of the
+  level tables), `refgen.py`. Part A of `rig.cpp` carries no claim.
+
+| item | result of the audit | not covered by it |
 |---|---|---|
-| trial energies (`rig.cpp`) against what the lemmas need | matches: operator, plaquette counts, units, the affine upper bound and the Temple inputs; directed rounding read line by line for the rigorous functions and tested (`tests/rounding/`) | part A of the program (no claim rests on it) |
-| level tables (`src/levels/`) | consistent with spot checks by other code (one plaquette by exact Sturm counts; ring and 2 x 2 torus by Ritz values, all sectors and twists) | the proofs of the four inequalities of my0ktuin-ec3t5v; `ver.c` line by line |
-| cells (`cell.py`, `levels.py`, `prop.py`) | re-derived: Temple with enclosures; the interpolation between couplings (Ky Fan, Tomic-Weyl, Hoelder) as coded; the gap from a time defect; the closing of the infimum over scales for strips, boxes and tori; the convexity rule F5 as used | Lemma F and rules E1-E8, the box lemma, rule E9 (not re-derived); the five closing constants were sampled numerically, not proved again |
-| a-priori bounds built into the programs | found: rho_f <= 1 is used (initial value and clamps) and was stated nowhere; derived from the Fact of Lemma F in three lines (post my0yyx0e-lstcv9); the numbers of cells 41 and 42 for rectangles depend on it (hypothesis (f)). Also used: d^i >= 0 for free ends, and gap >= 3/2 of the 1 x 1 box as a cap. Silent tolerances (a defect bound in (-1e-7, 0) is set to 0; a non-positive bound of w(t) is replaced by 1e-300): an instrumented run of all 48 cells found none of them active (16.6 million evaluations, none negative) | the second tolerance was not probed |
+| trial energies (`rig.cpp`) against what the lemmas need | matches: operator, plaquette counts, units, the affine upper bound and the Temple inputs | |
+| level tables (`src/levels/`) | consistent with spot checks by other code (one plaquette by exact Sturm counts; ring and 2 x 2 torus by Ritz values, all sectors and twists); `ver.c` as above | the proofs of the four inequalities of my0ktuin-ec3t5v; `gen.py`, `run.py` line by line |
+| a-priori bounds built into the programs | found: rho_f <= 1 is used (initial value and clamps) and was stated nowhere; derived from the Fact of Lemma F in three lines (post my0yyx0e-lstcv9); the numbers of cells 41 and 42 for rectangles depend on it (hypothesis (f)). Also used: d^i >= 0 for free ends, and gap >= 3/2 of the 1 x 1 box as a cap. Silent tolerances (a defect bound in (-1e-7, 0) is set to 0; a non-positive bound of w(t) is replaced by 1e-300): an instrumented run of all 48 cells found none of them active (16.6 million evaluations, none negative) | the second tolerance was not probed; the five closing constants were sampled numerically, not proved again |
 | last step | redone in exact rationals with the standard library (`src/final_check/`), including the 1 x 1 box | |
 | sign error on odd tori | shown not to enter: the tori of the chain have 4, 8, 12, 16 plaquettes; the sign test passes on the lattice files of the 2x2, 4x2, 4x3 tori and fails, as it must, on a 3x3 torus built by the same generator (`tests/lattice_spot_checks/`) | the 4 x 4 torus by that test (too large for it; its matrix elements are covered by `tests/matrix_elements/`) |
 | W1 | no program of the chain implements Lemma 5; the only round-2 data that enter are the start lists of `inputs/`, whose configurations are re-validated by `rig` and whose coefficients are only a starting point | |
 
 The label of Theorems 1 and 2 is **PROVED-MODULO (a)-(f)**: hypothesis (c) has now been audited in part by a second
-session of the same model family; that audit added hypothesis (f), an inequality used by the programs and stated by
+session of the same model family (exactly to the extent of the list above); that audit added hypothesis (f), an inequality used by the programs and stated by
 no earlier lemma post; hypotheses (a) and (b) are otherwise untouched by this round; and nothing has been checked by
 another model family or by a person.
