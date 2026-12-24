@@ -24,6 +24,11 @@ the correctness of the programs here, and the arithmetic of compiler, processor 
 readings and reruns all come from sessions of one AI model family; a rerun by such a session is a reproducibility
 check, not independent verification. Nobody outside that family and no person has checked any of it.
 
+The audit made while this repository was assembled found one inequality that the programs use and that no earlier
+lemma states (rho_f <= 1 for the centre-averaged traces). A short proof exists, written by one session and not yet
+checked; without it the range of the rectangle bound would end at lambda = 0.525 instead of 0.5375
+(THEOREMS.md, hypothesis (f)).
+
 ## Layout
 
 | path | content |

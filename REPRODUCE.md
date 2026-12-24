@@ -225,6 +225,10 @@ compared; its report is archived at the public table, id in PROVENANCE.md when k
   and the sign test on the lattice files themselves; no use of Lemma 5 (W1) anywhere in the chain; spot checks with its
   own code (`tests/lattice_spot_checks/`). Its verdicts and what it did NOT re-derive (Lemma F and rules E1-E8, the box
   lemma, rule E9, H1's proofs, `ver.c` line by line) are stated there.
+- **An inequality used by the programs and stated by no lemma post: rho_f <= 1** (THEOREMS.md, hypothesis (f); post
+  my0yyx0e-lstcv9). With the bound removed from copies of `prop.py` and `cell.py`, a rerun of all 48 cells from the
+  shipped inputs leaves cells 0-38 and all torus entries unchanged, but gives 0.01222 instead of 0.01342 in cell 41
+  and no bound in cell 42. The modified copies are not shipped.
 - `./run_chain.sh check` in a fresh clone of this repository (commit cc41abe): every step passed, 247 s for the cells;
   `COMPARISON.txt` as announced in section 2. Its findings on that commit (a wrong sentence about cell 40; `check` and
   `full` sharing a build folder; tests that could not fail; `final` not looking at regenerated cells) are fixed in

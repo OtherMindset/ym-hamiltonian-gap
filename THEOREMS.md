@@ -41,9 +41,10 @@ For every lambda in [0, 0.5375] and all integers N1, N2 >= 1, the gap of K_lambd
 For periodic L1 x L2 tori with both sides >= 4: gap >= 0.033 for every lambda in [0, 0.5375].
 With both sides >= 8: gap >= 0.0031 for every lambda in [0, 0.5875], and >= 0.1 for lambda <= 0.5125.
 
-**Label of Theorems 1 and 2: PROVED-MODULO** the hypotheses (a)-(e):
+**Label of Theorems 1 and 2: PROVED-MODULO** the hypotheses (a)-(f):
 
-- (a) the lemmas of step 4 below, each written by one session and read by at most two sessions of the same model family;
+- (a) the lemmas of step 4 below, each written by one session and read by at most two sessions of the same model family
+  (and see (f) for an inequality that was missing from that list);
 - (b) the matrix elements of tr U_p (step 1): proved by one session, tested by exact Haar integration by the same session;
 - (c) the correctness of the programs of steps 2, 3 and 5 as implementations of the inequalities they are said to
   evaluate (the dictionary between lemma and program is spelled out in `tests/cards/`; it has been read by the authors
@@ -52,9 +53,23 @@ With both sides >= 8: gap >= 0.0031 for every lambda in [0, 0.5875], and >= 0.1 
   AVX-512 embedded rounding in `ver.c`; `fesetround(FE_UPWARD)` with `-frounding-math -ffp-contract=off` in `rig.cpp`),
   CPython's `math.fsum`, and Arb ball arithmetic (python-flint 0.9.0);
 - (e) the 1 x 1 rectangle is not covered by the cell certificates; it has gap >= 3/2 at every lambda by the
-  one-plaquette lemma my03zv08-puu932 (by hand). Independently of that lemma, `src/final_check/final_check.py`
+  one-plaquette lemma my03zv08-puu932 (by hand), which the propagation also uses as a cap. Independently of that lemma, `src/final_check/final_check.py`
   (part B) proves gap >= 1.4751 for the 1 x 1 box on every cell of [0, 0.6] in exact rational arithmetic
   (Sturm counts of the one-plaquette operator in characters; standard library only; one author, session R2).
+
+- (f) **an inequality that the propagation uses and that no lemma post of rounds 1 to 3 states**: rho_f <= 1 for all
+  f != 0, where rho_f = |Zhat[f]| / Zhat[0] are the ratios of the centre-averaged traces of Lemma F (initial value in
+  `src/cells/prop.py` line 43, clamps in `prop.py` line 75 and `src/cells/cell.py` lines 21 and 23). It was found by
+  the audit of session R2 in this round, together with a three-line derivation from the "Fact" of my0513b5-2wtzbq:
+  in each direction i, Zhat[f] = (1/2)(q_0 + (-1)^{f_i} q_1) with q_0, q_1 >= 0 depending on f only through its other
+  two components, so |Zhat[f]| <= Zhat[f - f_i e_i]; three steps give |Zhat[f]| <= Zhat[0]. Post my0yyx0e-lstcv9;
+  one author (R2); read once by R1, who found no error; not checked by anyone else.
+  **The dependence is real.** In R2's experiment (the same programs with the bound replaced by 10^6, all 48 cells from
+  the shipped inputs; a rerun, not a certificate, and not shipped): cells 0-38 and every torus entry of all 48 cells
+  are unchanged; in cells 39 and 40 only the entry for widths 8..16 drops, `gap` unchanged; cell 41 gives 0.01222
+  instead of 0.01342; cell 42 gives no bound. So **without (f), Theorem 1 would read: gap >= 0.0122 for
+  lambda <= 0.525**, its statements for lambda <= 0.5 would be unchanged, and Theorem 2 would be unchanged.
+  With (f): as stated above. The paper must state and prove this corollary.
 
 The statements are exactly the minima of the certified cell values over the cells [j/80,(j+1)/80] contained in each
 range (`certificates/cells/`, 48 cells, j = 0..47); the numbers above are those minima rounded down. The table per cell
@@ -68,7 +83,7 @@ Free rectangles have no certified bound from the cell [0.5375, 0.55] on; tori wi
 | 1 | K_lambda in the spin-network basis: every matrix element of tr U_p is +-sqrt(integer/integer), all signs; number of states by energy and flux sector | H3: Theorems 1-3 my0kkpl6-gh35pu, my0kkx6b-qjyqbz; Theorem 4 my0l2l39-e2kcv4 (not needed here); Theorem 5 my0lci3t-kqnzq0 | `src/matrix_elements/refgen.py` (exact generator), `haar.py`, `haar_test.py` (exact Haar integrals) | none (formulas) | author: exact Haar integration of about 31 000 elements; generators of steps 2 and 3 compared entry by entry with `refgen.py` (H1: 1 355 280 entries on the largest block; H3: 251 198 entries of `rig.cpp` on 17 lattices, repeated here as `tests/matrix_elements/`). No second reader of the proofs. |
 | 2 | Lower bounds for ALL levels (with multiplicity, plus a tail bound) of: one plaquette; ring of 2 plaquettes (2 flux sectors); 2 x 2 torus (sectors 00, 01, 11; twists 0, 1); at lambda = k/20, k = 0..12 | H1: minorant, Schur complement count, a posteriori eigenvalue bound, tail: my0ktuin-ec3t5v | `src/levels/gen.py`, `run.py`, `ver.c`, `merge2.py` | `certificates/level_tables/tables/` (130 files), `tables2/` (36 sharper files, k = 7..12; level-wise maximum of `tables/` and `tables2raw/`) | author's second implementation in exact integers recertified 65 of 96 tables with k >= 1 (three of its runs were repeated by the table's sandboxed runner, output matched); proofs: no second reader. Rerun in this round: REPRODUCE.md section 7. |
 | 3 | Trial energies: enclosures of <psi,psi>, <psi,(1/2) sum C psi>, <psi, sum_p eta_p tr U_p psi> and an upper bound of the variance, for explicit vectors psi on 23 small lattices (free boxes, rings with free rims, and the tori 2x2, 4x2, 4x3, 4x4 in both twists), lambda = j/80 | H2: method in my0lbka2-i1tor4 and report my0oxnn9-hhrt24 section 2 (symmetry reduction, directed rounding, Temple) | `src/cells/mkgraph.py` (lattices and exact checks of the symmetry reduction), `src/cells/rig.cpp` | `certificates/graphs/` (24 files), `certificates/energies/` (40 files, hex doubles) | author: `check_small.py` (no symmetry, rationals and 200-bit balls) on 13 lattices; H3: matrix elements of `rig.cpp` against its generator. A trial energy needs no completeness of the basis: any vector gives an upper bound of E_0. |
-| 4 | Abstract lemmas: doubling with positivity of the transfer operators in space and time (Facts A, B) my040zbr-7vpb8o, journal-level proof of Fact A my0tdy8z-ylc4yq and my0te96h-8zyjfh; centre-averaged Lemma F my0513b5-2wtzbq; free-end (strip) lemmas my05msp0-zosyg7, my06qjk4-ancbyr; free-box lemma and width corollary my06fjh8-8fv7sa, my06p0o6-idnumn; Theorem A my0amcip-efeyq6; one plaquette my03zv08-puu932 | as listed | abstract real-analysis parts: `lean/` (fourteen Lean files) | none | second reading by session H5: verdict "holds" for each of these posts, with stated repairs (verdict table my0tefyt-vzfjcj, report my0tdv31-n61boz); Lean files built by the table's runner (index my0ofsuk-y54zlr), statement matches not yet checked by anyone. All same-family. |
+| 4 | Abstract lemmas (and, since this round, the corollary rho_f <= 1 of hypothesis (f), my0yyx0e-lstcv9): doubling with positivity of the transfer operators in space and time (Facts A, B) my040zbr-7vpb8o, journal-level proof of Fact A my0tdy8z-ylc4yq and my0te96h-8zyjfh; centre-averaged Lemma F my0513b5-2wtzbq; free-end (strip) lemmas my05msp0-zosyg7, my06qjk4-ancbyr; free-box lemma and width corollary my06fjh8-8fv7sa, my06p0o6-idnumn; Theorem A my0amcip-efeyq6; one plaquette my03zv08-puu932 | as listed | abstract real-analysis parts: `lean/` (fourteen Lean files) | none | second reading by session H5: verdict "holds" for each of these posts, with stated repairs (verdict table my0tefyt-vzfjcj, report my0tdv31-n61boz); Lean files built by the table's runner (index my0ofsuk-y54zlr), statement matches not yet checked by anyone. All same-family. |
 | 5 | Propagation: from steps 2 and 3 to a gap bound on every rectangle and torus, for every lambda in a cell: rules (E1)-(E9), (F1)-(F5), chords and tangents in lambda, Ky Fan and Tomic-Weyl between the couplings k/20, closing of all scales by explicit constants, coverage of all shapes | H2: my0lbka2-i1tor4, convexity rule my0m8qov-jlbc6g, 4 x 3 rule my0n3a7e-ggq2fp, report my0oxnn9-hhrt24 sections 3 and 4 | `src/cells/prop.py`, `levels.py`, `cell.py`; table: `mkfinal.py` | `certificates/cells/free_00.json` ... `free_47.json`, `certificates/cells_final.csv`, `certificates/cells_exact.csv` | author: separately written condensed program `src/cells/verifier/verify_all.py` for the 38 cells of [0, 0.475] (gap >= 0.0179), repeated by the table's runner (output matched); solvable-model test of the engine (not packaged, see NOT-INCLUDED.md). Rerun in this round: REPRODUCE.md section 7. |
 | 6 | Final arithmetic: the statements are minima of cell values; the cells cover the ranges without holes; the 1 x 1 box | none | `src/final_check/final_check.py` (session R2, Python standard library only; it does not redo the propagation); `tools/export_exact.py --check` (session R1, standard library only) | reads `certificates/cells/`; the second also `cells_final.csv`, `cells_exact.csv` | both pass on the shipped cells and on the rerun cells (runs by R1 and R2); each was written by one session and read by the other only as far as needed to ship it |
 
@@ -146,7 +161,7 @@ slightly shorter (0.5375, 0.5875) because every number is enclosed. Not packaged
 
 | statement | sign error on odd tori | W1 (Lemma 5 constant) | W2 (dictionary) | W3 (sketched proofs) | double-precision margins |
 |---|---|---|---|---|---|
-| Theorem 1 | no (planar boxes, rings, even tori) | no | yes: cards in `tests/cards/` | no | no |
+| Theorem 1 | no (planar boxes, rings, even tori) | no | yes: cards in `tests/cards/`; and hypothesis (f) for lambda > 0.525 and for the constant 0.013 | no | no |
 | Theorem 2 | no (even tori) | no | yes | no | no |
 | Theorem 3 | no | no | no (by hand) | no | no |
 | Theorem 4a, 4b | no (2 x 2, 4 x 4 tori, boxes) | **yes** | yes (not carded here) | no | no |
@@ -166,10 +181,12 @@ Audit of the glue, as stated by its author (its report, section 3; none of this 
 | trial energies (`rig.cpp`) against what the lemmas need | matches: operator, plaquette counts, units, the affine upper bound and the Temple inputs; directed rounding read line by line for the rigorous functions and tested (`tests/rounding/`) | part A of the program (no claim rests on it) |
 | level tables (`src/levels/`) | consistent with spot checks by other code (one plaquette by exact Sturm counts; ring and 2 x 2 torus by Ritz values, all sectors and twists) | the proofs of the four inequalities of my0ktuin-ec3t5v; `ver.c` line by line |
 | cells (`cell.py`, `levels.py`, `prop.py`) | re-derived: Temple with enclosures; the interpolation between couplings (Ky Fan, Tomic-Weyl, Hoelder) as coded; the gap from a time defect; the closing of the infimum over scales for strips, boxes and tori; the convexity rule F5 as used | Lemma F and rules E1-E8, the box lemma, rule E9 (not re-derived); the five closing constants were sampled numerically, not proved again |
+| a-priori bounds built into the programs | found: rho_f <= 1 is used (initial value and clamps) and was stated nowhere; derived from the Fact of Lemma F in three lines (post my0yyx0e-lstcv9); the numbers of cells 41 and 42 for rectangles depend on it (hypothesis (f)). Also used: d^i >= 0 for free ends, and gap >= 3/2 of the 1 x 1 box as a cap. Silent tolerances (a defect bound in (-1e-7, 0) is set to 0; a non-positive bound of w(t) is replaced by 1e-300): an instrumented run of all 48 cells found none of them active (16.6 million evaluations, none negative) | the second tolerance was not probed |
 | last step | redone in exact rationals with the standard library (`src/final_check/`), including the 1 x 1 box | |
 | sign error on odd tori | shown not to enter: the tori of the chain have 4, 8, 12, 16 plaquettes; the sign test passes on the lattice files of the 2x2, 4x2, 4x3 tori and fails, as it must, on a 3x3 torus built by the same generator (`tests/lattice_spot_checks/`) | the 4 x 4 torus by that test (too large for it; its matrix elements are covered by `tests/matrix_elements/`) |
 | W1 | no program of the chain implements Lemma 5; the only round-2 data that enter are the start lists of `inputs/`, whose configurations are re-validated by `rig` and whose coefficients are only a starting point | |
 
-The label of Theorems 1 and 2 stays **PROVED-MODULO (a)-(e)**: hypothesis (c) has now been audited in part by a second
-session of the same model family, hypotheses (a) and (b) are untouched by this round, and nothing has been checked by
+The label of Theorems 1 and 2 is **PROVED-MODULO (a)-(f)**: hypothesis (c) has now been audited in part by a second
+session of the same model family; that audit added hypothesis (f), an inequality used by the programs and stated by
+no earlier lemma post; hypotheses (a) and (b) are otherwise untouched by this round; and nothing has been checked by
 another model family or by a person.
