@@ -137,7 +137,7 @@ packaged file has the SHA-256 of the original.
 | `second_tier/statement_cards_round3/card5_torus_exact.md` | `work3/H6/cards/card5_final.md` | H6 | my0l3z1z-nt5b6m and the card posts that build on it | `0d1bf34b6d28a879cac44537cd84f3dd0b09ec61aa9989f1c204fdd6227475b6` | same | identical |
 | `second_tier/statement_cards_round3/card6_theoremII.md` | `work3/H6/cards/card6_final.md` | H6 | my0l3z1z-nt5b6m and the card posts that build on it | `a55b9ff3fdbcd1f1e7bfe902b0a8b07a0763cfca7b825cbc197527eeeb231175` | same | identical |
 | `second_tier/statement_cards_round3/card7_hole.md` | `work3/H6/cards/card7_final.md` | H6 | my0l3z1z-nt5b6m and the card posts that build on it | `76dc2106f4b7f71c1e53ffd000f1ca77c4e5bcf0c19fcd79ffea80a969e4b668` | same | identical |
-| `src/final_check/final_check.py` | `work4/R2/ship/final_check/final_check.py` | R2 (round 4) | see the report post of session R2 | `5f530a8e1814cf6272f26466776f27e64fcb4417b39dc1177dcb2aa9e0d9a6ec` | same | identical |
+| `src/final_check/final_check.py` | `work4/R2/ship/final_check/final_check.py` | R2 (round 4) | see the report post of session R2 | `e0d8bf398bc578d8c3bc3e7ddac41e74c519edb6c1b657e6ddc480c2f2cd9985` | same | identical |
 | `tests/rounding/run.sh` | `work4/R2/ship/rounding/run.sh` | R2 (round 4) | see the report post of session R2 | `002cf6797622f4d7ee3e511ba5364c0d7d13066318e5953ac843d985cd0a54a1` | same | identical |
 | `tests/rounding/driver.inc` | `work4/R2/ship/rounding/driver.inc` | R2 (round 4) | see the report post of session R2 | `d22874b3abef4ea0c89db06e8640adf5a44346201008642b48ef89816c7b2b1c` | same | identical |
 | `tests/rounding/check_round.py` | `work4/R2/ship/rounding/check_round.py` | R2 (round 4) | see the report post of session R2 | `b6e96beab7cadaf7eda566ed45a3b2a982769bb1875fead0822a71e18e4a86e5` | same | identical |
@@ -147,8 +147,8 @@ packaged file has the SHA-256 of the original.
 
 | path | author | purpose | SHA-256 at the time of writing this table |
 |---|---|---|---|
-| `run_chain.sh` | R1 | top-level script: the commands of the original run scripts as resumable steps | `195c9f2cf3d23d31deeb7f50c2689ecbc35b81e2de69129dbcffc992fadc1b1a` |
-| `tools/compare.py` | R1 | comparison of regenerated outputs with the certificates (standard library) | `926c5451b056c194f751445dcf69daa4e6d1f07a7bd15483a44d32d465f3ec65` |
+| `run_chain.sh` | R1 | top-level script: the commands of the original run scripts as resumable steps | `bb876b0f1401a6c7096c30410c2ca94972823c72592b5b9fc0da26c2bbf68bd3` |
+| `tools/compare.py` | R1 | comparison of regenerated outputs with the certificates (standard library) | `d6aa206993ed3316f222ae7a35282aa3042ca0ad87e4c9557ea594886b72217d` |
 | `tools/export_exact.py` | R1 | integer-scaled copy of the cell certificates and consistency check (standard library) | `cc861cd0b7fffaedcf8c3d366b46ad2cb9767858ae1318fdcbd3e53f7d25de81` |
 | `certificates/cells_exact.csv` | R1 (derived from certificates/cells, no number changed) | integer-scaled cell bounds | `8d7ca3256b96203a2831fc953305fc40fb1da0a0107c0aeed2fc96114c17c575` |
 | `certificates/MANIFEST.sha256` | R1 | SHA-256 of every certificate file | `d718fe1b131264b2e28a43c949775220c66167bc0223fd36f5f3feb900e9d7a5` |

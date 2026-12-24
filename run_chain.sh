@@ -3,14 +3,20 @@
 #
 #   ./run_chain.sh check        from the shipped certificates: tests, graphs, propagation (all 48 cells), table, comparison
 #   ./run_chain.sh full         from scratch: level tables, graphs, trial energies, cells, table, comparison
+#   ./run_chain.sh noavx        as full, but with the shipped level tables (for processors without AVX-512)
 #   ./run_chain.sh <step> ...   single steps (names below); a finished step leaves build/stamps/<step> and is skipped
 #   FORCE=1 ./run_chain.sh ...  run the steps again even if their stamp exists
 #
-# Everything is written under build/ (or $YMGAP_BUILD); the folders src/ and certificates/ are never written to.
+# Everything is written under build/<mode>/ (build/check, build/full, build/noavx; build/steps for single steps), or under
+# $YMGAP_BUILD if that is set (to continue a mode step by step: YMGAP_BUILD=build/full ./run_chain.sh en_t43).
+# A folder that holds copies of the shipped energies (after cells_check) refuses the from-scratch steps, and the reverse.
+# The folders src/ and certificates/ are never written to.
 # Needs: bash, python3 (numpy, scipy, python-flint), g++, gcc, xz.  The step "final" needs the Python standard library only.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-BUILD="${YMGAP_BUILD:-$ROOT/build}"
+[ $# -ge 1 ] || { sed -n 2,15p "$0"; exit 1; }
+case "$1" in check|full|noavx) MODE_DIR="$1";; *) MODE_DIR="steps";; esac
+BUILD="${YMGAP_BUILD:-$ROOT/build/$MODE_DIR}"     # one folder per mode, so that shipped and regenerated files never mix
 PY="${PYTHON:-python3}"
 NICE="${NICE:-nice -n 10}"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -42,24 +48,30 @@ EOF
 }
 s_build_rig(){ ( cd "$ROOT/src/cells" && g++ $CXXFLAGS_RIG -o "$H2_WORK/rig" rig.cpp ); echo "g++ $CXXFLAGS_RIG -o rig rig.cpp"; }
 s_build_ver(){ ( cd "$ROOT/src/levels" && gcc $CFLAGS_VER -o "$H1_WORK/ver" ver.c -lm ); echo "gcc $CFLAGS_VER -o ver ver.c -lm"; }
+fail(){ echo "FAIL: $*"; exit 1; }
 s_tests(){
   # 1. sign test of session H3 (exact Haar integrals; needs numpy only)
-  ( cd "$ROOT/tests/sign_test" && $PY haar_sign_test.py > "$BUILD/log/haar_sign_test.out" )
-  cmp "$BUILD/log/haar_sign_test.out" "$ROOT/tests/sign_test/haar_sign_test.expected.txt" && echo "sign test (H3): output identical to the expected file"
-  grep -q "<prod_p tr U_p> = 0.001953125" "$BUILD/log/haar_sign_test.out" && echo "sign test: <prod_p tr U_p> on the 3x3 torus = +1/512"
-  # 2. matrix elements of rig.cpp against the generator of session H3, on the shipped graph files (signed rationals)
-  ( cd "$ROOT/tests/matrix_elements" && g++ $CXXFLAGS_RIG -o "$BUILD/nb_h2" nb_h2.cpp )
+  ( cd "$ROOT/tests/sign_test" && $PY haar_sign_test.py > "$BUILD/log/haar_sign_test.out" ) || fail "sign test did not run"
+  cmp "$BUILD/log/haar_sign_test.out" "$ROOT/tests/sign_test/haar_sign_test.expected.txt" || fail "sign test: output differs from the expected file"
+  echo "sign test (H3): output identical to the expected file"
+  grep -q "<prod_p tr U_p> = 0.001953125" "$BUILD/log/haar_sign_test.out" || fail "sign test: +1/512 on the 3x3 torus not found"
+  echo "sign test: <prod_p tr U_p> on the 3x3 torus = +1/512"
+  # 2. matrix elements of rig.cpp against the generator of session H3, on the shipped graph files (signed rationals).
+  #    The compiler warns that rig.cpp's main (renamed by the harness) has no return statement; that is expected.
+  ( cd "$ROOT/tests/matrix_elements" && g++ $CXXFLAGS_RIG -o "$BUILD/nb_h2" nb_h2.cpp ) || fail "harness nb_h2 did not compile"
   NB_H2="$BUILD/nb_h2" GRAPHS="$ROOT/certificates/graphs" $PY "$ROOT/tests/matrix_elements/compare_rig_refgen.py" \
-     ff10_0 ff11_0 ff20_0 ff21_0 ff22_0 pf10_0 pf11_0 pf12_0 pf20_0 pf21_0 pf22_0 t22_0 t22_1 t42_0 t42_1 t44_0 t44_1 > "$BUILD/log/compare_rig_refgen.out"
-  cmp "$BUILD/log/compare_rig_refgen.out" "$ROOT/tests/matrix_elements/compare_rig_refgen.expected.txt" && echo "matrix elements of rig.cpp = generator (17 lattices): output identical to the expected file"
-  NB_H2="$BUILD/nb_h2" GRAPHS="$ROOT/certificates/graphs" $PY "$ROOT/tests/matrix_elements/compare_rig_refgen.py" t43_0 t43_1 > "$BUILD/log/compare_rig_refgen_t43.out"
-  cmp "$BUILD/log/compare_rig_refgen_t43.out" "$ROOT/tests/matrix_elements/compare_rig_refgen_t43.expected.txt" && echo "matrix elements of rig.cpp = generator on the 4x3 torus, both twists: output identical to the expected file"
-  # 3. directed rounding (present from the commit that adds tests/rounding)
-  # (session R2): the interval primitives are cut out of rig.cpp, compiled with the certified flags and compared with exact rationals;
-  # the same binary without the rounding mode must FAIL; the real rig must refuse to run when fesetround is ignored. Needs g++, gcc, objdump.
-  bash "$ROOT/tests/rounding/run.sh" "$BUILD/rounding" "$ROOT/src/cells/rig.cpp" "$H2_WORK/rig" "$ROOT/certificates/graphs/ff10_0.txt"
+     ff10_0 ff11_0 ff20_0 ff21_0 ff22_0 pf10_0 pf11_0 pf12_0 pf20_0 pf21_0 pf22_0 t22_0 t22_1 t42_0 t42_1 t44_0 t44_1 > "$BUILD/log/compare_rig_refgen.out" || fail "matrix-element comparison (17 lattices) did not pass"
+  cmp "$BUILD/log/compare_rig_refgen.out" "$ROOT/tests/matrix_elements/compare_rig_refgen.expected.txt" || fail "matrix elements (17 lattices): output differs from the expected file"
+  echo "matrix elements of rig.cpp = generator (17 lattices): output identical to the expected file"
+  NB_H2="$BUILD/nb_h2" GRAPHS="$ROOT/certificates/graphs" $PY "$ROOT/tests/matrix_elements/compare_rig_refgen.py" t43_0 t43_1 > "$BUILD/log/compare_rig_refgen_t43.out" || fail "matrix-element comparison (4x3 torus) did not pass"
+  cmp "$BUILD/log/compare_rig_refgen_t43.out" "$ROOT/tests/matrix_elements/compare_rig_refgen_t43.expected.txt" || fail "matrix elements (4x3 torus): output differs from the expected file"
+  echo "matrix elements of rig.cpp = generator on the 4x3 torus, both twists: output identical to the expected file"
+  # 3. directed rounding (session R2): the interval primitives are cut out of rig.cpp, compiled with the certified flags and compared with
+  #    exact rationals; the same binary without the rounding mode must FAIL; the real rig must refuse to run when fesetround is ignored.
+  #    Needs g++, gcc, objdump.
+  bash "$ROOT/tests/rounding/run.sh" "$BUILD/rounding" "$ROOT/src/cells/rig.cpp" "$H2_WORK/rig" "$ROOT/certificates/graphs/ff10_0.txt" || fail "rounding test"
 }
-s_graphs(){ $PY "$ROOT/src/cells/mkgraph.py"; $PY "$ROOT/tools/compare.py" bytes "$H2_WORK/graphs" "$ROOT/certificates/graphs"; }
+s_graphs(){ $PY "$ROOT/src/cells/mkgraph.py"; $PY "$ROOT/tools/compare.py" bytes "$H2_WORK/graphs" "$ROOT/certificates/graphs" --strict; }
 
 # ---- level tables (session H1's programs).  Needs AVX-512. ----
 s_levels(){
@@ -78,7 +90,8 @@ s_levels2(){
 # ---- trial energies (rig.cpp).  The commands are those of the original run scripts (src/cells/original_run_scripts). ----
 s_inputs(){ for f in t44_tw0 t44_tw1 t44big_tw0 t44big_tw1; do xz -dc "$ROOT/inputs/p2_trial_lists/$f.bin.xz" > "$P2_LISTS/$f.bin"; done
   ( cd "$P2_LISTS" && sha256sum -c "$ROOT/inputs/p2_trial_lists/SHA256SUMS.decompressed" ); }
-rig(){ ( cd "$H2_WORK" && $NICE ./rig "$@" ); }
+scratch_only(){ [ ! -e "$BUILD/SHIPPED_INPUTS" ] || { echo "REFUSED: $BUILD holds copies of the shipped energies (step cells_check ran here); use another build folder for from-scratch steps"; exit 1; }; }
+rig(){ scratch_only; ( cd "$H2_WORK" && $NICE ./rig "$@" ); }
 s_en_small(){ # runsmall.sh
   r(){ echo "== $1 $2"; rig graphs/$1.txt energies/$1.txt 80 $J44 -grow 38 $2 $3 -var -lg $4 -save vec/$1.vec | tail -7; }
   r t22_0 20000 9 15; r t22_1 20000 9 15; r ff10_0 5000 9 15; r pf10_0 5000 9 15; r ff11_0 40000 9 9; r ff20_0 40000 9 9; r pf11_0 60000 9 9; r pf20_0 60000 9 9; }
@@ -103,13 +116,16 @@ s_en_t43(){ # runq4.sh (first job), runq5.sh, runq7.sh
   rig graphs/t43_0.txt energies/t43_0_big.txt 80 41,42,43,44 -grow 43 900000 10 -tf .06 -var -lg 2 -save vec/t43_0_big.vec
   rig graphs/t43_1.txt energies/t43_1.txt 80 $J41 -grow 43 700000 9 -tf .06 -var -lg 2 -save vec/t43_1.vec
   rig graphs/t43_0.txt energies/t43_0_big2.txt 80 45,46,47,48 -init vec/t43_0_big.vec -var -lg 2; }
-s_en_compare(){ $PY "$ROOT/tools/compare.py" energies "$H2_WORK/energies" "$ROOT/certificates/energies"; }
+s_en_compare(){ scratch_only; $PY "$ROOT/tools/compare.py" energies "$H2_WORK/energies" "$ROOT/certificates/energies"; }
 
 # ---- propagation ----
 use_certificates(){ # check mode: graphs and energies of the certificates, level tables of the certificates
+  if ls "$BUILD"/stamps/en_* >/dev/null 2>&1; then echo "REFUSED: $BUILD holds regenerated energies; use another build folder for cells_check"; exit 1; fi
+  touch "$BUILD/SHIPPED_INPUTS"
   cp -f "$ROOT"/certificates/energies/*.txt "$H2_WORK/energies/"; cp -f "$ROOT"/certificates/graphs/*.txt "$H2_WORK/graphs/"
   export H1_TABLES="$ROOT/certificates/level_tables/tables"; echo "inputs: certificates/energies, certificates/level_tables"; }
-use_build(){ export H1_TABLES="$H1_WORK/tables"; echo "inputs: build/cells/energies, build/levels/tables{,2}"; }
+use_build(){ scratch_only; export H1_TABLES="$H1_WORK/tables"; echo "inputs: build/cells/energies, build/levels/tables{,2}"; }
+use_mixed(){ scratch_only; export H1_TABLES="$ROOT/certificates/level_tables/tables"; echo "inputs: build/cells/energies (regenerated), certificates/level_tables"; }
 s_cells(){ # runcells.sh (final run): the T0 lists and subcell numbers of the original
   ( cd "$ROOT/src/cells"; export PYTHONPATH="$ROOT/src/cells${PYTHONPATH:+:$PYTHONPATH}"   # cell.py imports levels.py and prop.py from its own folder
     $NICE $PY cell.py 0 24 5,5.5,7 2
@@ -126,7 +142,8 @@ s_manifest(){ ( cd "$ROOT/certificates" && sha256sum -c --quiet MANIFEST.sha256 
 s_final(){ # Python standard library only
   $PY "$ROOT/src/final_check/final_check.py" "$ROOT/certificates"                    # session R2: statements from the shipped cells; 1x1 box; constants
   $PY "$ROOT/src/final_check/final_check.py" "$ROOT/certificates/rerun_reference"    # the same on the rerun cells (cell 40 = 0.02105)
-  $PY "$ROOT/tools/export_exact.py" --check "$ROOT/certificates"; }                  # session R1: tables agree with the cells; ten range statements
+  $PY "$ROOT/tools/export_exact.py" --check "$ROOT/certificates"                     # session R1: tables agree with the cells; ten range statements
+  if [ -e "$H2_WORK/cells/free_47.json" ]; then echo "--- the cells computed in this build folder:"; $PY "$ROOT/src/final_check/final_check.py" "$H2_WORK"; fi; }
 
 run(){ case "$1" in
   env) step env s_env;; manifest) step manifest s_manifest;; build_rig) step build_rig s_build_rig;; build_ver) step build_ver s_build_ver;;
@@ -136,9 +153,10 @@ run(){ case "$1" in
   en_t43) step en_t43 s_en_t43;; en_compare) step en_compare s_en_compare;;
   cells_check) use_certificates; step cells_check s_cells;;
   cells_full) use_build; step cells_full s_cells;;
+  cells_mixed) use_mixed; step cells_mixed s_cells;;
   table) step table s_table;; final) step final s_final;;
   check) for s in env manifest build_rig tests graphs cells_check table final; do run $s; done;;
+  noavx) for s in env manifest build_rig tests graphs inputs en_small en_med en_t44 en_hi en_22 en_t44big en_q3 en_t43 en_compare cells_mixed table final; do run $s; done;;
   full) for s in env manifest build_rig build_ver tests graphs levels levels2 inputs en_small en_med en_t44 en_hi en_22 en_t44big en_q3 en_t43 en_compare cells_full table final; do run $s; done;;
   *) echo "unknown step $1"; exit 2;; esac; }
-[ $# -ge 1 ] || { sed -n 2,11p "$0"; exit 1; }
 for a in "$@"; do run "$a"; done

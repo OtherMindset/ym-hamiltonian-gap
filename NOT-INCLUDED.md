@@ -39,7 +39,7 @@ file records the uncertified inputs it used (the field `uncertified_inputs`, emp
 | what | where it is | status here |
 |---|---|---|
 | Theorem 3 (gap >= 3/4 for lambda <= 1/32, by hand, session O4) | round-1 report of O4; summary post my03h1gv-uarwhl | text only, not included |
-| Theorem 4 (exact tier of session P1) | `second_tier/exact_tier/`: the two posted programs and the outputs of the authoring session | included as posted; NOT rerun for this repository; depends on W1 (THEOREMS.md) |
+| Theorem 4 (exact tier of session P1) | `second_tier/exact_tier/`: the two posted programs and the outputs of the authoring session | included as posted; rerun once (outputs identical), not audited; depends on W1 (THEOREMS.md) |
 | P1's data folder (pickled blocks, level lists, 1.1 GB) and its C programs for size-3 tori | `work2/P1/` | not included: size, and the size-3 route is superseded and carries double-precision margins |
 | Theorem 5 (corrected size-3 ranges, sessions H3, H6) | `second_tier/size3_corrected/l3_table_corrected.csv` (the table only) | programs and inputs not included (they are P1's programs with the corrected sign and 12 MB of inputs) |
 | P2's Theorems I and II (IEEE doubles with margins) | `work2/P2/` (183 MB) | superseded by Theorems 1 and 2; only the four start lists of `inputs/p2_trial_lists/` and `src/lib/graphs.py` are taken from it |

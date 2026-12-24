@@ -88,7 +88,9 @@ Remarks on the chain.
   A rerun with the final programs gives the same values in all 48 cells except cell 40; see REPRODUCE.md section 6.
 - **Cell 40** ([0.5, 0.5125]): the shipped file is the original one (bound 0.02101 for widths 4..8). It was written
   before one trial-energy file (`t43_1.txt`) existed; with all 40 energy files a rerun gives 0.02105. The shipped
-  value is the weaker one and the statements above use the shipped values.
+  value is the weaker one and the statements above use the shipped values. No statement has its minimum in that
+  rectangle entry. The torus entry of the same cell (0.1112 for sides >= 8), which is identical in the shipped file
+  and in the rerun, is the minimum behind "sides >= 8: gap >= 0.1 for lambda <= 0.5125".
 - **Round-off in the cell files.** `cell.py` writes `floor(g*1e5)/1e5` computed in binary floating point from a certified
   double g. The printed decimal can exceed g by a relative 1e-16; the statements above are rounded down further
   (the smallest margin is between 0.00776 and the stated 0.0077).
@@ -97,8 +99,8 @@ Remarks on the chain.
 
 ## 2. Second tier
 
-These statements are older, were obtained by other programs and are NOT rerun or re-audited in this repository
-unless REPRODUCE.md says so. They are listed so that the paper can say exactly what rests on what.
+These statements are older, were obtained by other programs and are NOT re-audited in this repository; what was
+rerun is said in each item. They are listed so that the paper can say exactly what rests on what.
 
 ### Theorem 3 (strong coupling, by hand; session O4, round 1)
 
@@ -121,8 +123,9 @@ above) **and W1**: both (4a) and (4b) use a trial energy on the 4 x 4 torus thro
 constant exists only inside the program and has not been derived on paper (H5: "main formula holds; correction
 constant not audited"). On boxes and cylinders Lemma 5 needs no correction. Theorem 1 contains (4b), and Theorem 2
 contains (4a) (sides 2^k with k >= 2 are sides >= 4), each with a longer range and without Lemma 5.
-The two programs are in `second_tier/exact_tier/` as posted, with the outputs of the authoring session; they were
-not rerun for this repository.
+The two programs are in `second_tier/exact_tier/` as posted, with the outputs of the authoring session. Rerun for this
+repository by session R1: both outputs identical to the original outputs (a reproducibility check; it says nothing
+about W1).
 
 ### Theorem 5 (corrected size-3 ranges; sessions H3 and H6, round 3)
 
@@ -147,4 +150,4 @@ slightly shorter (0.5375, 0.5875) because every number is enclosed. Not packaged
 | Theorem 2 | no (even tori) | no | yes | no | no |
 | Theorem 3 | no | no | no (by hand) | no | no |
 | Theorem 4a, 4b | no (2 x 2, 4 x 4 tori, boxes) | **yes** | yes (not carded here) | no | no |
-| Theorem 5 | corrected; rests on the corrected sign | as in P1's programs: yes where a torus energy by Lemma 5 enters | yes | no | **yes** |
+| Theorem 5 | corrected; rests on the corrected sign | not examined for this repository (P1's size-3 programs are not packaged) | yes | no | **yes** |

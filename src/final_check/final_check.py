@@ -46,6 +46,7 @@ STATEMENTS = [  # (object, key, lambda_max, claimed lower bound of the gap)
     ('free rectangles', 'gap', Fr(525, 1000), Fr(13, 1000)),
     ('tori, both sides >= 4', 'tori>=4', Fr(43, 80), Fr(33, 1000)),
     ('tori, both sides >= 8', 'tori>=8', Fr(47, 80), Fr(31, 10000)),
+    ('tori, both sides >= 8', 'tori>=8', Fr(41, 80), Fr(1, 10)),
 ]
 def rat(x):
     """exact rational of a JSON number (parsed as Decimal) or of a string 'a/b'"""

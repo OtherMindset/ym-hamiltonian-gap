@@ -41,8 +41,9 @@ def diff_table(n, r):
     A, B = table_levels(n), table_levels(r)
     if sum(m for _, m in A) != sum(m for _, m in B): return 'different numbers of levels'
     hi, lo, ok = expand_cmp(A, B)
-    return 'levels differ: new-ref in [%.3e, %.3e]%s; other lines %s' % (float(lo), float(hi), '' if ok else ' (lists end differently)',
-        'equal' if [l for l in open(n) if l[:1] in 'TR'] == [l for l in open(r) if l[:1] in 'TR'] else 'differ')
+    part = lambda fn, c: [l for l in open(fn) if l[:1] == c]
+    lev = 'all level values equal' if hi == 0 and lo == 0 and ok else 'level values differ: new-ref in [%.3e, %.3e]%s' % (float(lo), float(hi), '' if ok else ' (lists end differently)')
+    return '%s; tail lines (T) %s; trial lines (R) %s; comment lines %s' % (lev, *('equal' if part(n, c) == part(r, c) else 'differ' for c in 'TR#'))
 def diff_energy(n, r):
     a = [l.split() for l in open(n) if l.startswith('RIG')]; b = [l.split() for l in open(r) if l.startswith('RIG')]
     if [x[1:3] for x in a] != [x[1:3] for x in b]: return 'different couplings'

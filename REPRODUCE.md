@@ -1,7 +1,9 @@
 # How to reproduce
 
-All commands are run from the root of the repository. Everything is written under `build/` (or `$YMGAP_BUILD`);
-`src/` and `certificates/` are never written to.
+All commands are run from the root of the repository. Everything is written under `build/<mode>/` (`build/check`,
+`build/full`, `build/noavx`; `build/steps` for single steps; or `$YMGAP_BUILD`); `src/` and `certificates/` are never
+written to. Shipped and regenerated inputs are kept apart: a build folder in which `cells_check` has copied the shipped
+energies refuses every from-scratch step, and a folder with regenerated energies refuses `cells_check`.
 
 Status of the numbers in this file: times, memory and "identical / different" results come from runs by sessions R1
 (packaging tests) and R2 (clean rerun) on the machine type of the original computation. Both are sessions of the
@@ -61,7 +63,7 @@ modules; `run_chain.sh` sets `PYTHONPATH` for the steps concerned, and so must a
 | `table` | `mkfinal.py` | 1 s | |
 | `final` | last-step verifiers (standard library) on the shipped cell files | 1 s | |
 
-Expected result: `build/COMPARISON.txt` says
+Expected result: `build/check/COMPARISON.txt` says
 
     compare bytes: 24 of 24 byte-identical ...                      (graphs)
     compare cells: 47 of 48 equal in every field but "seconds"; 1 different ...   (against certificates/cells: cell 40, section 6)
@@ -73,15 +75,21 @@ the step `tests` prints `ROUNDING TEST: ALL PASS`, and the step `final` prints `
 (shipped cells, rerun cells) and ends with "all ten range statements of THEOREMS.md (Theorems 1 and 2) follow from the
 cell files: ok".
 
+Without python-flint: `./run_chain.sh env manifest build_rig tests graphs final` runs everything of the check that
+does not need Arb (manifest, sign and matrix-element tests, rounding test, lattice files, last step).
+
 ## 3. Full chain from scratch (about 1 hour on a free core; the original run took about 3 hours on shared cores)
 
     ./run_chain.sh full
 
-Steps in order, each resumable (a finished step leaves `build/stamps/<step>`; `FORCE=1` repeats it). One job at a
+Steps in order, each resumable (a finished step leaves `build/full/stamps/<step>`; `FORCE=1` repeats it; to continue
+step by step use `YMGAP_BUILD=build/full ./run_chain.sh <step>`). In the step `final` the last-step verifier also runs
+on the cells computed in the build folder. The step `tests` stops the chain if any test fails; it prints one compiler
+warning about `rig.cpp` (its `main`, renamed by the test harness, has no return statement), which is expected. One job at a
 time; `NICE="nice -n 10"` by default. Times: wall time of session R2's rerun on one core of the machine above;
 in brackets the time of the original run where it is known.
 
-| step | commands (see `run_chain.sh` for the literal lines) | output under `build/` | time | peak memory |
+| step | commands (see `run_chain.sh` for the literal lines) | output under `build/full/` | time | peak memory |
 |---|---|---|---|---|
 | `build_rig` | `g++ -O2 -std=c++17 -march=native -ffp-contract=off -frounding-math -fno-fast-math -include array -o rig rig.cpp` | `cells/rig` | 3 s | 0.2 GB |
 | `build_ver` | `gcc -O2 -march=native -frounding-math -ffp-contract=off -o ver ver.c -lm` | `levels/ver` | 1 s | |
@@ -101,7 +109,10 @@ in brackets the time of the original run where it is known.
 | `cells_full` | the four `cell.py` commands of section 2 on the regenerated tables and energies | `cells/cells/` | 3 to 4 min [15 min] | 1.3 GB |
 | `table`, `final` | as in section 2 | | 1 s | |
 
-Memory stays below 3 GB in every step. Disk: about 1 GB under `build/` (the trial vectors).
+On a processor without AVX-512 the level tables cannot be regenerated (`ver.c`); `./run_chain.sh noavx` runs
+everything else from scratch and takes the level tables from `certificates/` (step `cells_mixed`).
+
+Memory stays below 3 GB in every step. Disk: about 1 GB under `build/full/` (the trial vectors).
 
 Environment variables (set by `run_chain.sh`; needed when a program is run by hand):
 `H1_WORK` (folder with the compiled `ver`, `data/`, `tables/`, `tables2raw/`, `tables2/`), `H1_TAB` (output folder of
@@ -153,8 +164,10 @@ Trial vectors (not shipped): NOT-INCLUDED.md section 5.
 1. **Cell 40, [0.5, 0.5125].** `certificates/cells/free_40.json` is the original file: bound 0.02101 (family `4..8`).
    It was written before the energy file `t43_1.txt` existed; cell 40 uses the coupling j = 41, where that file
    contributes. With all 40 energy files the final programs give 0.02105 (`certificates/rerun_reference/cells/`).
-   Both are valid bounds; the shipped one is weaker. No statement of THEOREMS.md uses cell 40 as a minimum.
-   The original table `cells_final.csv` therefore differs from a rerun in the line of cell 40 only.
+   Both are valid bounds; the shipped one is weaker. Only the rectangle entry `4..8` (and with it `gap`) of cell 40
+   differs; no statement of THEOREMS.md uses the rectangle entry of cell 40 as a minimum. The torus entry `tori>=8` of
+   cell 40 (0.1112), identical in both files, is the minimum of the statement "sides >= 8: gap >= 0.1 for
+   lambda <= 0.5125". The original table `cells_final.csv` differs from a rerun in the line of cell 40 only.
 2. **Cells 0-23** were written by an earlier version of `cell.py` and `levels.py` (`src/cells/earlier_version/`).
    The final programs reproduce them exactly (all fields but `seconds`).
 3. **Original run order.** The original README of the cell programs (`src/cells/original_run_scripts/README_H2.md`)
@@ -183,7 +196,11 @@ Session R1, packaging tests in the packaged tree (not a clean clone):
   hold; 52 151 violations without the rounding mode; 0 fused multiply-add instructions in the `rig` binary).
 - `final` with `src/final_check/final_check.py` of session R2: `VERDICT: ALL CHECKS PASSED` on the shipped cells and
   on the rerun cells.
-- NOT run by R1: `levels`, `levels2`, the larger energies, `cells_full`, the Lean files, the second tier.
+- the level-table programs in the packaged layout on a subset (`run.py p1 0-12`, `ff10 0-12`, `t22 12`, the sharper
+  run for k = 12 and `merge2.py 12`; 53 s): 18 of 32 base tables byte-identical, the others equal up to 10^-12 in some
+  level values or in the trial line only; the six sharper tables: all level values equal, comment lines differ.
+- the two programs of `second_tier/exact_tier/`: outputs identical to the original outputs (145 s and 350 s).
+- NOT run by R1: the complete `levels`, `levels2`, the larger energies, `cells_full`, `cells_mixed`, the Lean files.
 
 Session R2 (clean rerun in its own folder from the original sources; then a clone of this repository): see its report,
 archived at the public table (post id in the closing posts of this round), and the summary in the commit that
