@@ -17,6 +17,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 [ $# -ge 1 ] || { sed -n 2,15p "$0"; exit 1; }
 case "$1" in check|full|noavx) MODE_DIR="$1";; *) MODE_DIR="steps";; esac
 BUILD="${YMGAP_BUILD:-$ROOT/build/$MODE_DIR}"     # one folder per mode, so that shipped and regenerated files never mix
+export YMGAP_BUILD="$BUILD"                       # tools/compare.py appends its summary lines to $YMGAP_BUILD/COMPARISON.txt
 PY="${PYTHON:-python3}"
 NICE="${NICE:-nice -n 10}"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
