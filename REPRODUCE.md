@@ -109,6 +109,24 @@ in brackets the time of the original run where it is known.
 | `cells_full` | the four `cell.py` commands of section 2 on the regenerated tables and energies | `cells/cells/` | 3 to 4 min [15 min] | 1.3 GB |
 | `table`, `final` | as in section 2 | | 1 s | |
 
+Expected result of `full` on the compiler and processor type of the original run: `build/full/COMPARISON.txt` begins
+its nine summary lines with
+
+    compare bytes: 24 of 24 byte-identical ...                       (lattice files)
+    compare tables: 80 of 130 byte-identical; 50 different ...       (base tables; section 5)
+    compare tables: 0 of 36 byte-identical; 36 different ...         (tables2raw: comment lines; a few level values by 1e-12)
+    compare tables: 0 of 36 byte-identical; 36 different ...         (tables2: the same)
+    compare energies: 40 of 40 byte-identical ...
+    compare cells: 47 of 48 equal in every field but "seconds"; 1 different ...   (against the original cells: cell 40)
+    compare cells: 48 of 48 equal in every field but "seconds" ...   (against certificates/rerun_reference/cells)
+    compare bytes: 0 of 1 byte-identical ...                         (cells_final.csv against the original)
+    compare bytes: 1 of 1 byte-identical ...                         (cells_final.csv against certificates/rerun_reference)
+
+Every `DIFFERENT` line of a table reports level values that differ by at most 10^-12 or not at all (then only the
+trial line or comment lines differ); these differences do not change any cell value. The step `final` prints
+`VERDICT: ALL CHECKS PASSED` three times (shipped cells, rerun cells, the cells of the run). On another processor or
+compiler the energy files may differ (section 5), and with them the last digits of some cells.
+
 On a processor without AVX-512 the level tables cannot be regenerated (`ver.c`); `./run_chain.sh noavx` runs
 everything else from scratch and takes the level tables from `certificates/` (step `cells_mixed`).
 
@@ -204,8 +222,17 @@ Session R1, packaging tests in the packaged tree (not a clean clone):
   by session R2 had been copied (a stand-in for the steps `en_*`): 40 of 40 energies identical, cells 47 of 48 against
   the shipped ones and 48 of 48 against `rerun_reference`, last step passes on all three cell sets; 226 s.
 - `tests/ver_test/test_ver.py` of session R2 on the `ver` built by `run_chain.sh`: 40 of 40 instances, no failure.
-- NOT run by R1: the complete `levels`, `levels2`, the larger energies (`en_med` ... `en_t43`), `cells_full`, the modes
-  `full` and `noavx` from end to end, the Lean files.
+- **`./run_chain.sh full` in a fresh clone, end to end** (commit c763aa8, updated to 21c89f6 for the location of
+  `COMPARISON.txt`; interrupted once by a restart of the machine during `en_t43` and resumed, which repeated that
+  step): 38 minutes in all with the second core busy (levels 185 s, levels2 109 s, en_med 83 s, en_t44 136 s, en_hi
+  35 s, en_22 145 s, en_t44big 418 s, en_q3 31 s, en_t43 893 s, cells_full 235 s); 974 MB under `build/full/`.
+  Result: exactly the nine summary lines of section 3. Tables: 80 of 130 identical; of the 50 others, 36 have level
+  values differing by at most 10^-12 and 14 differ only in the trial line; sharper tables: 4 of 36 with level values
+  differing by 10^-12, 32 in comment lines only. Energies 40 of 40 identical. Cells computed from the regenerated
+  tables and energies: 48 of 48 equal to `rerun_reference`, 47 of 48 equal to the original cells. Last step: passed
+  three times.
+- NOT run by R1: the mode `noavx` from end to end (its only step not in `full`, `cells_mixed`, was exercised as said
+  above), the Lean files.
 
 - the spot checks of session R2 in the packaged layout (`tests/lattice_spot_checks/`): `structure` 24 of 24 PASS,
   `sturm`, `ff10`, `levels` ALL PASS (`levels` identical to the author's output apart from run times).
