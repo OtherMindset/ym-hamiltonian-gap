@@ -200,7 +200,11 @@ Session R1, packaging tests in the packaged tree (not a clean clone):
   run for k = 12 and `merge2.py 12`; 53 s): 18 of 32 base tables byte-identical, the others equal up to 10^-12 in some
   level values or in the trial line only; the six sharper tables: all level values equal, comment lines differ.
 - the two programs of `second_tier/exact_tier/`: outputs identical to the original outputs (145 s and 350 s).
-- NOT run by R1: the complete `levels`, `levels2`, the larger energies, `cells_full`, `cells_mixed`, the Lean files.
+- the steps `graphs en_compare cells_mixed table final` in a build folder into which the 40 energy files regenerated
+  by session R2 had been copied (a stand-in for the steps `en_*`): 40 of 40 energies identical, cells 47 of 48 against
+  the shipped ones and 48 of 48 against `rerun_reference`, last step passes on all three cell sets; 226 s.
+- NOT run by R1: the complete `levels`, `levels2`, the larger energies (`en_med` ... `en_t43`), `cells_full`, the modes
+  `full` and `noavx` from end to end, the Lean files.
 
 - the spot checks of session R2 in the packaged layout (`tests/lattice_spot_checks/`): `structure` 24 of 24 PASS,
   `sturm`, `ff10`, `levels` ALL PASS (`levels` identical to the author's output apart from run times).
