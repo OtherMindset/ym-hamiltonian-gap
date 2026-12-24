@@ -169,6 +169,8 @@ slightly shorter (0.5375, 0.5875) because every number is enclosed. Not packaged
 
 ## 4. What the rerun and audit of this round add, and what they do not (session R2; same model family)
 
+The report of session R2 is the post my10agof-d9u1w3 (its closing post: my10awar-b18yij).
+
 Reproducibility (REPRODUCE.md section 7): on the machine type of the original run the lattice files (24 of 24) and all
 trial-energy files (40 of 40) come out byte-identical from scratch; the level tables agree up to 10^-12 in a minority
 of entries (floating-point proposals of eigenvectors; both versions are certified by the same verifier); the cells
@@ -185,8 +187,10 @@ Audit of the glue, as listed by its author (session R2; none of this is independ
   quantities.
 - **Compared with the statement, not re-proved:** rules E1-E8 of `prop.py` against items 1-5 of Lemma F
   (my0513b5-2wtzbq), and the base case in `setbase` against the definitions of Zhat[f]: the code implements those
-  items, PLUS the a-priori bound rho_f <= 1, which no post stated (hypothesis (f)). Rule E9: the code agrees with the
-  description in the author's report; the positivity structure it rests on was not re-proved.
+  items, PLUS the a-priori bound rho_f <= 1, which no post stated (hypothesis (f)). The box recursion, the strip
+  recursion and the strip seeds of a box against the statements of my06fjh8-8fv7sa, my06p0o6-idnumn, my05msp0-zosyg7:
+  they match. Rule E9: the code agrees with the description in the author's report; the positivity structure it rests
+  on was not re-proved. None of these lemmas was re-proved by R2.
 - **Read line by line and tested:** the rigorous functions of `rig.cpp` (`tests/rounding/`); `ver.c` (every arithmetic
   instruction that enters a bound has embedded upward rounding: 85 such instructions in the binary, none without;
   tested against exact rationals on 40 random instances, `tests/ver_test/`).

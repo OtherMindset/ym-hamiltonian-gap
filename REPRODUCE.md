@@ -238,7 +238,7 @@ Session R1, packaging tests in the packaged tree (not a clean clone):
   `sturm`, `ff10`, `levels` ALL PASS (`levels` identical to the author's output apart from run times).
 
 Session R2 (clean rerun in its own folder from copies of the original sources, order fixed before any output was
-compared; its report is archived at the public table, id in PROVENANCE.md when known):
+compared; its report is the post my10agof-d9u1w3 at the public table):
 - `rig` rebuilt with the flags above is byte-identical to the binary of the original run.
 - Lattice files: 24 of 24 byte-identical.
 - Trial energies from scratch, all 40 `rig` runs: **40 of 40 files byte-identical** to `certificates/energies/`.
