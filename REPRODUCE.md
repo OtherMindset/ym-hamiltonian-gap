@@ -262,3 +262,11 @@ compared; its report is archived at the public table, id in PROVENANCE.md when k
   `COMPARISON.txt` as announced in section 2. Its findings on that commit (a wrong sentence about cell 40; `check` and
   `full` sharing a build folder; tests that could not fail; `final` not looking at regenerated cells) are fixed in
   commit 82fdf08 and the commits after it.
+- **`./run_chain.sh full` in a fresh clone (commit 82fdf08): every step passed, 37 min 31 s**, with the same counts as
+  its own rerun and as the run of session R1: tables 80 of 130 identical and the rest within 10^-12 or in the trial line
+  only, energies 40 of 40 identical, cells from the regenerated inputs 48 of 48 equal to `rerun_reference` and 47 of 48
+  to the original cells, last step passed three times. (At that commit the summary file was written to `build/`
+  instead of `build/full/`; fixed in 21c89f6.)
+- `./run_chain.sh check` in a fresh clone of commit 21c89f6: passed, 3 min 57 s, `build/check/COMPARISON.txt` at the
+  documented place with the announced lines. Between 82fdf08 and 21c89f6 no program, certificate or input file
+  differs (one line of `run_chain.sh`, documentation, and the optional spot checks).
