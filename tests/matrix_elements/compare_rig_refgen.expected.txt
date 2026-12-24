@@ -1,0 +1,17 @@
+H2 rig.cpp ff10_0 : 29 random states, largest label 5 , 166 entries identical as signed rationals
+H2 rig.cpp ff11_0 : 151 random states, largest label 6 , 2671 entries identical as signed rationals
+H2 rig.cpp ff20_0 : 150 random states, largest label 5 , 2111 entries identical as signed rationals
+H2 rig.cpp ff21_0 : 198 random states, largest label 6 , 9109 entries identical as signed rationals
+H2 rig.cpp ff22_0 : 199 random states, largest label 6 , 26285 entries identical as signed rationals
+H2 rig.cpp pf10_0 : 61 random states, largest label 5 , 746 entries identical as signed rationals
+H2 rig.cpp pf11_0 : 168 random states, largest label 5 , 5629 entries identical as signed rationals
+H2 rig.cpp pf12_0 : 197 random states, largest label 6 , 16446 entries identical as signed rationals
+H2 rig.cpp pf20_0 : 165 random states, largest label 6 , 3139 entries identical as signed rationals
+H2 rig.cpp pf21_0 : 197 random states, largest label 6 , 11227 entries identical as signed rationals
+H2 rig.cpp pf22_0 : 200 random states, largest label 6 , 33401 entries identical as signed rationals
+H2 rig.cpp t22_0 : 169 random states, largest label 6 , 9017 entries identical as signed rationals
+H2 rig.cpp t22_1 : 175 random states, largest label 6 , 10399 entries identical as signed rationals
+H2 rig.cpp t42_0 : 199 random states, largest label 6 , 20705 entries identical as signed rationals
+H2 rig.cpp t42_1 : 196 random states, largest label 6 , 20794 entries identical as signed rationals
+H2 rig.cpp t44_0 : 200 random states, largest label 6 , 38817 entries identical as signed rationals
+H2 rig.cpp t44_1 : 200 random states, largest label 6 , 40536 entries identical as signed rationals

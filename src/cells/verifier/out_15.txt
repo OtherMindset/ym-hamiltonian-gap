@@ -1,0 +1,8 @@
+lambda in [15/80, 16/80], N1>=N2, T0=5.5
+N2=1       gap >= 0.1635
+N2=2       gap >= 0.1321
+N2=3       gap >= 0.0561
+4<=N2<=8   gap >= 0.0604
+8<=N2<=16  gap >= 0.0825
+N2>=16     gap >= 0.0542
+every free rectangle except 1x1: gap >= 0.0542

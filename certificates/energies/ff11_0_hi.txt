@@ -1,0 +1,5 @@
+# j den n | N in [-a,b] D W: (-lower upper) hex doubles | V upper bound of ||(K-c)psi||^2, -1 if not computed | c | next
+RIG 45 80 798 -0x1.0000007de3859p+0 0x1.0000007de3ae3p+0 -0x1.5e6ea9b137e0fp-1 0x1.5e6ea9b138122p-1 -0x1.4e70e3d032ep+1 0x1.4e70e3d033123p+1 0x1.e14a161dcb1eep-26 0x1.db7c2a789f0e9p+1 1044
+RIG 46 80 798 -0x1.fffffe3519127p-1 0x1.fffffe351943cp-1 -0x1.6b394a7c75ffdp-1 0x1.6b394a7c76312p-1 -0x1.541052ddea8e4p+1 0x1.541052ddeac04p+1 0x1.44cfdc5c179bcp-25 0x1.e411bc34d80ccp+1 1044
+RIG 47 80 798 -0x1.00000067d6461p+0 0x1.00000067d66c5p+0 -0x1.78187ca4ab7b6p-1 0x1.78187ca4abac6p-1 -0x1.5999a7c6d369dp+1 0x1.5999a7c6d39bdp+1 0x1.b2e6a95ddc27p-25 0x1.ec95732a2cfacp+1 1044
+RIG 48 80 798 -0x1.fffffee67f809p-1 0x1.fffffee67fb1dp-1 -0x1.850a7076d2f3ep-1 0x1.850a7076d3254p-1 -0x1.5f0d0a12eb827p+1 0x1.5f0d0a12ebb4ap+1 0x1.20e9ac309b95bp-24 0x1.f50795d4059f8p+1 1044

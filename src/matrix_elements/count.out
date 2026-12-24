@@ -1,0 +1,12 @@
+(1, 0, 1, 0) 8T <= 480 per sector {(0, 0): 11} enumeration of labels EQUAL level by level 1.4 s
+(2, 0, 1, 0) 8T <= 128 per sector {(0, 0): 41} enumeration of labels EQUAL level by level 16.1 s
+(2, 1, 1, 0) 8T <= 128 per sector {(0, 0): 717, (1, 0): 710} enumeration of labels EQUAL level by level 16.3 s
+(2, 0, 2, 0) 8T <= 64 per sector {(0, 0): 294} enumeration of labels EQUAL level by level 16.9 s
+(3, 1, 1, 0) 8T <= 64 per sector {(0, 0): 311, (1, 0): 350} enumeration of labels EQUAL level by level 18.3 s
+(2, 1, 2, 0) 8T <= 48 per sector {(0, 0): 662, (1, 0): 649} enumeration of labels EQUAL level by level 18.4 s
+(3, 0, 2, 0) 8T <= 40 per sector {(0, 0): 243} enumeration of labels EQUAL level by level 20.9 s
+(2, 1, 2, 1) 8T <= 48 per sector {(0, 0): 1213, (0, 1): 996, (1, 0): 996, (1, 1): 1044} enumeration of labels EQUAL level by level 21.2 s
+(3, 1, 2, 1) 8T <= 32 per sector {(0, 0): 355, (0, 1): 373, (1, 0): 398, (1, 1): 460} enumeration of labels EQUAL level by level 22.3 s
+(3, 0, 3, 0) 8T <= 32 per sector {(0, 0): 273} enumeration of labels EQUAL level by level 22.8 s
+(3, 1, 3, 0) 8T <= 24 per sector {(0, 0): 137, (1, 0): 82} enumeration of labels EQUAL level by level 22.9 s
+(3, 1, 3, 1) 8T <= 24 per sector {(0, 0): 157, (0, 1): 84, (1, 0): 84, (1, 1): 168} enumeration of labels EQUAL level by level 23.1 s

@@ -1,0 +1,20 @@
+G(EPS)<EPS=0.0554 and G(e)<=18.1 e^2 below EPS: ok
+states [1213, 996, 1044] adjacent [5868, 5028, 5056]
+lam in [0,1/64] T=18  Delta <= 0.0240  gap >= 0.053
+lam in [1/64,1/32] T=18  Delta <= 0.0240  gap >= 0.053
+lam in [1/32,3/64] T=18  Delta <= 0.0250  gap >= 0.051
+lam in [3/64,1/16] T=18  Delta <= 0.0250  gap >= 0.051
+lam in [1/16,5/64] T=17  Delta <= 0.0250  gap >= 0.054
+lam in [5/64,3/32] T=16  Delta <= 0.0260  gap >= 0.055
+lam in [3/32,7/64] T=16  Delta <= 0.0290  gap >= 0.049
+lam in [7/64,31/256] T=15  Delta <= 0.0230  gap >= 0.067
+lam in [31/256,17/128] T=15  Delta <= 0.0270  gap >= 0.055
+lam in [17/128,37/256] T=15  Delta <= 0.0330  gap >= 0.043
+lam in [37/256,79/512] T=14  Delta <= 0.0340  gap >= 0.043
+lam in [79/512,83/512] T=14  Delta <= 0.0380  gap >= 0.034
+lam in [83/512,87/512] T=14  Delta <= 0.0440  gap >= 0.023
+lam in [87/512,45/256] T=14  Delta <= 0.0470  gap >= 0.017
+lam in [45/256,23/128] T=14  Delta <= 0.0490  gap >= 0.013
+lam in [23/128,47/256] T=14  Delta <= 0.0540  gap >= 0.003
+lam in [47/256,95/512] T=14  Delta <= 0.0540  gap >= 0.003
+CERTIFIED for 0 <= lam <= 95/512

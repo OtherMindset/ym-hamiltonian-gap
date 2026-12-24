@@ -1,0 +1,180 @@
+# How to reproduce
+
+All commands are run from the root of the repository. Everything is written under `build/` (or `$YMGAP_BUILD`);
+`src/` and `certificates/` are never written to.
+
+Status of the numbers in this file: times, memory and "identical / different" results come from runs by sessions R1
+(packaging tests) and R2 (clean rerun) on the machine type of the original computation. Both are sessions of the
+model family that wrote the programs: these are reproducibility checks, not independent verification.
+
+## 1. Requirements
+
+| | version used | needed by |
+|---|---|---|
+| Linux x86-64 | Ubuntu 24.04, 2 cores Intel Xeon 2.1 GHz, 15 GB | everything |
+| processor with AVX-512F | | only `src/levels/ver.c` (steps `build_ver`, `levels`, `levels2`) |
+| g++ / gcc | 13.3.0 | `rig.cpp` (g++), `ver.c` (gcc), `tests/matrix_elements/nb_h2.cpp` (g++) |
+| Python | 3.13.18 | all Python steps |
+| numpy, scipy | 2.5.3, 1.18.1 (OpenBLAS 0.3.34, one thread) | `src/levels/run.py`, `gen.py`; `src/cells/mkgraph.py` (through `src/lib/`), `levels.py`; tests |
+| **python-flint** | **0.9.0** | see the table below |
+| mpmath | 1.3.0 | only `lean/check_constants.py` and `second_tier/exact_tier/` |
+| xz | 5.4.5 | step `inputs` |
+
+**Which steps need python-flint, and which run with the Python standard library and a C/C++ compiler alone**
+
+| step of `run_chain.sh` | program | python-flint | numpy / scipy | compiler | standard library only |
+|---|---|---|---|---|---|
+| `manifest` | `sha256sum` | no | no | no | yes (no Python at all) |
+| `build_rig`, `en_*` | `rig.cpp` | no | no | g++ | (no Python at all) |
+| `build_ver` | `ver.c` | no | no | gcc, AVX-512 | (no Python at all) |
+| `tests` | `haar_sign_test.py`, `compare_rig_refgen.py` | no | numpy, scipy | g++ | no |
+| `graphs` | `mkgraph.py` | no | numpy, scipy | no | no |
+| `levels`, `levels2` | `run.py`, `merge2.py` | **yes (0.9.0)** | yes | (uses `ver`) | no |
+| `cells_check`, `cells_full` | `cell.py`, `levels.py`, `prop.py` | **yes (0.9.0)** | numpy | no | no |
+| `table` | `mkfinal.py` | no | no | no | **yes** |
+| `final` | `src/final_check/` (session R2), `tools/export_exact.py` | no | no | no | **yes** |
+| all comparisons | `tools/compare.py` | no | no | no | **yes** |
+| optional checks | `check_small.py`, `verifier/`, `src/levels/checks/` | **yes (0.9.0)** | some | some | no |
+
+So a reader without python-flint can (i) verify the manifest, (ii) rebuild `rig` and regenerate every trial energy,
+(iii) regenerate the lattice files and run the sign and matrix-element tests (numpy), (iv) run the last step
+(`final`) on the shipped cell files. The level tables and the propagation (`cell.py`) need python-flint (Arb).
+The certificates read by the last step are plain text: decimals with a fixed number of places and hex doubles, all
+exact rationals for Python's `fractions.Fraction` and `float.fromhex`; `certificates/cells_exact.csv` is the
+integer-scaled copy of the cell bounds.
+
+If the environment sets `PYTHONSAFEPATH=1` (or Python is run with `-P`), `python3 cell.py` cannot import its sibling
+modules; `run_chain.sh` sets `PYTHONPATH` for the steps concerned, and so must anyone who runs the programs by hand.
+
+## 2. Check from the shipped certificates (about 5 minutes)
+
+    ./run_chain.sh check
+
+| step | what it does | time | peak memory |
+|---|---|---|---|
+| `env` | prints versions | 1 s | |
+| `manifest` | `sha256sum -c certificates/MANIFEST.sha256` | 1 s | |
+| `build_rig` | compiles `rig` (only for the matrix-element test) | 3 s | 0.2 GB |
+| `tests` | sign test, matrix elements of `rig.cpp` against the exact generator | 20 s | |
+| `graphs` | `mkgraph.py`, compared byte for byte with `certificates/graphs/` (strictly) | 1 s | |
+| `cells_check` | all 48 cells with `cell.py` from `certificates/energies/` and `certificates/level_tables/` | 3 to 4 min | 1.3 GB |
+| `table` | `mkfinal.py` | 1 s | |
+| `final` | last-step verifiers (standard library) on the shipped cell files | 1 s | |
+
+Expected result: `build/COMPARISON.txt` says
+
+    compare bytes: 24 of 24 byte-identical ...                      (graphs)
+    compare cells: 47 of 48 equal in every field but "seconds"; 1 different ...   (against certificates/cells: cell 40, section 6)
+    compare cells: 48 of 48 equal in every field but "seconds" ...   (against certificates/rerun_reference/cells)
+    compare bytes: 0 of 1 byte-identical ...                         (cells_final.csv against the original: the line of cell 40)
+    compare bytes: 1 of 1 byte-identical ...                         (cells_final.csv against certificates/rerun_reference)
+
+and the step `final` ends with "all ten range statements of THEOREMS.md (Theorems 1 and 2) follow from the cell
+files: ok".
+
+## 3. Full chain from scratch (about 1 hour on a free core; the original run took about 3 hours on shared cores)
+
+    ./run_chain.sh full
+
+Steps in order, each resumable (a finished step leaves `build/stamps/<step>`; `FORCE=1` repeats it). One job at a
+time; `NICE="nice -n 10"` by default. Times: wall time of session R2's rerun on one core of the machine above;
+in brackets the time of the original run where it is known.
+
+| step | commands (see `run_chain.sh` for the literal lines) | output under `build/` | time | peak memory |
+|---|---|---|---|---|
+| `build_rig` | `g++ -O2 -std=c++17 -march=native -ffp-contract=off -frounding-math -fno-fast-math -include array -o rig rig.cpp` | `cells/rig` | 3 s | 0.2 GB |
+| `build_ver` | `gcc -O2 -march=native -frounding-math -ffp-contract=off -o ver ver.c -lm` | `levels/ver` | 1 s | |
+| `graphs` | `python3 src/cells/mkgraph.py` | `cells/graphs/` (24 files) | 1 s | |
+| `levels` | `run.py p1 0-12`, `run.py r2 0-12`, `run.py ff10 0-12`, `run.py t22 0-12` | `levels/tables/` (130 files) | 1 s, 56 s, 2 s, 118 s | 0.5 GB |
+| `levels2` | for k = 10, 11, 9, 12, 8, 7: `H1_CUT=56 H1_SHIFTS=<5/2,5/2,3,2,3,3> run.py t22 k`, then `merge2.py k` | `levels/tables2raw/`, `levels/tables2/` (36 files each) | 15 s each | 0.3 GB |
+| `inputs` | `xz -dc inputs/p2_trial_lists/*.bin.xz`, hashes checked | `inputs/*.bin` (141 MB) | 10 s | |
+| `en_small` | 8 runs of `rig ... -grow 38 ... -var` (t22 both twists, ff10, pf10, ff11, ff20, pf11, pf20), couplings j = 0..44 | `cells/energies/`, `cells/vec/` | 1 s | |
+| `en_med` | 5 runs (t42 both twists, pf21, ff21, pf12), j = 0..44 | | 90 s [4 min] | 0.2 GB |
+| `en_t44` | 2 runs `rig graphs/t44_<t>.txt ... -init p2:t44_tw<t>.bin`, j = 0..44 | | 65 to 90 s each [5 to 7 min each] | 0.5 GB |
+| `en_hi` | 13 runs `-grow 45`, j = 45..48, files `*_hi.txt` | | 30 s | 0.2 GB |
+| `en_22` | ff22, pf22: `-grow 43 1000000 8 -tf .1`, j = 33..48 | | 52 s, 28 s [5 min, 3 min] | 0.6 GB |
+| `en_t44big` | 2 runs `-init p2:t44big_tw<t>.bin`, j = 33..48 | | see section 7 [10 min each] | see section 7 |
+| `en_q3` | FF32, PF23 (with variance), FF33, PF43, j = 24..48 | | 30 s [3 min] | 0.3 GB |
+| `en_t43` | t43_0 (`-grow 43 400000 8`), t43_0_big (`-grow 43 900000 10`), t43_1 (`-grow 43 700000 9`), t43_0_big2 (`-init vec/t43_0_big.vec`) | | 83 s for the first; see section 7 for the others [7, 10, 10, 6 min] | 2.6 GB in the original run |
+| `en_compare` | `tools/compare.py energies` | `COMPARISON.txt` | 1 s | |
+| `cells_full` | the four `cell.py` commands of section 2 on the regenerated tables and energies | `cells/cells/` | 3 to 4 min [15 min] | 1.3 GB |
+| `table`, `final` | as in section 2 | | 1 s | |
+
+Memory stays below 3 GB in every step. Disk: about 1 GB under `build/` (the trial vectors).
+
+Environment variables (set by `run_chain.sh`; needed when a program is run by hand):
+`H1_WORK` (folder with the compiled `ver`, `data/`, `tables/`, `tables2raw/`, `tables2/`), `H1_TAB` (output folder of
+`run.py`, default `$H1_WORK/tables/`), `H1_CUT`, `H1_SHIFTS` (options of the sharper runs), `H2_WORK` (folder with
+`graphs/`, `energies/`, `vec/`, `cells/`, and the compiled `rig`), `H1_TABLES` (folder `tables/` read by `levels.py`;
+the sharper tables are looked for in the folder obtained by replacing `/tables/` by `/tables2/` in that path, so no
+other part of the path may contain `/tables/`), `P2_LISTS` (decompressed start lists), `OPENBLAS_NUM_THREADS=1`.
+
+## 4. Expected hashes
+
+Per file: `certificates/MANIFEST.sha256` (check with `cd certificates && sha256sum -c MANIFEST.sha256`).
+Per folder, the digest printed by `cd <folder> && sha256sum * | sha256sum`:
+
+| folder (under `certificates/`) | files | digest | a rerun is expected to give |
+|---|---|---|---|
+| `graphs/` | 24 | `9e2b15c3dbbeb89c5111d75b7a05b5ef2f8ddf71f5a0215781b8f13a3ba956f9` | the same bytes on any machine (integer program) |
+| `energies/` | 40 | `ec172d9a122135209550e3d44f808b3646124efd2f864c578d366cd9e03a606e` | the same bytes on the same compiler and processor type (section 5) |
+| `level_tables/tables/` | 130 | `52a73736d5114c9809bb41ab3b342fac41bd22163a64d5efbb7d994a759c409a` | NOT the same bytes (section 5) |
+| `level_tables/tables2/` | 36 | `99016e8777d94e35eab6e335c20e3e1f00a511f1840024689fce53aa733493ec` | NOT the same bytes |
+| `level_tables/tables2raw/` | 36 | `dc668c16f2ec9072693ed4d0ca8845198773fa86c01c2f4cb37b6fdbb7e94fe1` | NOT the same bytes |
+| `cells/` (original files) | 48 | `e9acb3b684e9157b65796d5a712388663bf1b67796ed62b4075bc4a96865d899` | never the same bytes: each file contains its run time in the field `seconds`; compare with `tools/compare.py cells` |
+| `rerun_reference/cells/` | 48 | `1fe5cf8289a99c6472d74e34b1b72081800f018ebb49446426e4c7bac768be4f` | equal in every field but `seconds` |
+
+Single files: `cells_final.csv` `55b6cf4c81b254b0c0a3c6ab3d00b4cf7a76a9f7c22e904fcad24901c87d39a9` (original table);
+`rerun_reference/cells_final.csv` `8644fa1bb390e3beff84505d029eacd635c5de9ab0919d816037cd46bef91073` (what `mkfinal.py`
+writes after a rerun of the cells from the shipped inputs); `cells_exact.csv`
+`8d7ca3256b96203a2831fc953305fc40fb1da0a0107c0aeed2fc96114c17c575`.
+Start lists: `inputs/p2_trial_lists/SHA256SUMS` (compressed) and `SHA256SUMS.decompressed` (= the original files).
+Trial vectors (not shipped): NOT-INCLUDED.md section 5.
+
+## 5. What is deterministic and what is not
+
+- **Lattice files**: integer arithmetic; byte-identical.
+- **Trial energies**: part A of `rig` (choice of configurations, minimisation) is ordinary floating point compiled with
+  `-march=native`; the random numbers have a fixed seed. On the same compiler and processor type the files are
+  byte-identical. Elsewhere the search may choose other vectors; the enclosures are then different and equally valid,
+  and the cells computed from them can differ in the last digits. Which path gives the expected hashes of the 4 x 4
+  torus: the start lists of `inputs/p2_trial_lists/` with `-init p2:`. Without them (`-grow 38 600000 9`, as the
+  original README suggests) other vectors and other hashes result.
+- **Level tables**: LAPACK (through OpenBLAS) proposes the eigenvectors; the certified bound depends on them in the
+  last printed decimal. A rerun on the original machine reproduced the structure of every table (levels counted,
+  multiplicities, tail lines) and all level values up to differences of 10^-12 in a minority of entries, in both
+  directions; `tools/compare.py tables` reports the largest difference. Both the shipped and the regenerated tables
+  are certified by the same verifier. No hash can be promised.
+- **Cells**: given the same tables and energies, equal in every field except `seconds`.
+
+## 6. Known differences between the shipped certificates and a rerun
+
+1. **Cell 40, [0.5, 0.5125].** `certificates/cells/free_40.json` is the original file: bound 0.02101 (family `4..8`).
+   It was written before the energy file `t43_1.txt` existed; cell 40 uses the coupling j = 41, where that file
+   contributes. With all 40 energy files the final programs give 0.02105 (`certificates/rerun_reference/cells/`).
+   Both are valid bounds; the shipped one is weaker. No statement of THEOREMS.md uses cell 40 as a minimum.
+   The original table `cells_final.csv` therefore differs from a rerun in the line of cell 40 only.
+2. **Cells 0-23** were written by an earlier version of `cell.py` and `levels.py` (`src/cells/earlier_version/`).
+   The final programs reproduce them exactly (all fields but `seconds`).
+3. **Original run order.** The original README of the cell programs (`src/cells/original_run_scripts/README_H2.md`)
+   lists the run scripts without `runq4.sh`, which produced `energies/t43_0.txt` and `t44_1_big.txt`; `runq3.sh` also
+   started a job for the free 4 x 3 box (`FF43_0`) that was stopped and left no file. The scripts `runq2.sh` and
+   `runq4.sh` contain waits and `pkill` lines of the original session and must not be run as they are.
+   `run_chain.sh` issues the same `rig` command lines in a fixed order.
+4. **Development files.** Five files `dev_free_*.json` of the original folder (uncertified inputs) are not shipped.
+
+## 7. Reruns done so far
+
+(Each is a reproducibility check by a session of the same model family. This section is updated with the commit.)
+
+Session R1, packaging tests in the packaged tree (not a clean clone):
+- `./run_chain.sh env manifest build_rig build_ver tests graphs`: tests passed, 24 of 24 lattice files identical.
+- `./run_chain.sh cells_check table final`: 47 of 48 cells equal to the shipped ones, cell 40 as in section 6; 203 s.
+- `./run_chain.sh en_small`: the 8 small energy files byte-identical to the shipped ones.
+- `check_small.py t22_0 20 ff11_0 12 pf10_0 30` on the regenerated vectors: N, D, W inside, V below its bound.
+- matrix elements of `rig.cpp` against the exact generator on the 4 x 3 torus, both twists: identical.
+- NOT run by R1: `levels`, `levels2`, the larger energies, `cells_full`, the Lean files, the second tier.
+
+Session R2 (clean rerun in its own folder from the original sources; then a clone of this repository): see its report,
+archived at the public table (post id in the closing posts of this round), and the summary in the commit that
+follows its findings.

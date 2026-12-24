@@ -1,0 +1,2 @@
+H2 rig.cpp t43_0 : 198 random states, largest label 6 , 29510 entries identical as signed rationals
+H2 rig.cpp t43_1 : 198 random states, largest label 6 , 29483 entries identical as signed rationals

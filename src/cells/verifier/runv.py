@@ -1,0 +1,1 @@
+import sys; DATA={'x':open(sys.argv[1]).read()}; exec(compile(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'verify_cell.py')).read(),'v','exec'))

@@ -1,0 +1,1 @@
+import sys; DATA={f:open(f).read() for f in sys.argv[1:]}; exec(compile(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'verify_all.py')).read(),'v','exec'))

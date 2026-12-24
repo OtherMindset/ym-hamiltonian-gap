@@ -1,0 +1,5 @@
+# j den n | N in [-a,b] D W: (-lower upper) hex doubles | V upper bound of ||(K-c)psi||^2, -1 if not computed | c | next
+RIG 45 80 2834 -0x1.0000007daa2a7p+0 0x1.0000007daa4a4p+0 -0x1.4f9c351c0a06bp-1 0x1.4f9c351c0a464p-1 -0x1.445bf5cef39cbp+1 0x1.445bf5cef3dd2p+1 0x1.5ff320f128bb7p-24 0x1.dd735332f9a73p+1 6642
+RIG 46 80 2834 -0x1.fffffef6cf2e8p-1 0x1.fffffef6cf6dfp-1 -0x1.5bbd27c7d87eep-1 0x1.5bbd27c7d8be4p-1 -0x1.49b0ce311ea31p+1 0x1.49b0ce311ee36p+1 0x1.d7df6493f4759p-24 0x1.e6299ffa280b4p+1 6642
+RIG 47 80 2834 -0x1.fffffecbbeb87p-1 0x1.fffffecbbef81p-1 -0x1.67f55b4dcc6f9p-1 0x1.67f55b4dccaf5p-1 -0x1.4ef24d6e81922p+1 0x1.4ef24d6e81d2ap+1 0x1.39f41eb9fd6dbp-23 0x1.eecefc48a1de2p+1 6642
+RIG 48 80 2834 -0x1.000000537a00ep+0 0x1.000000537a20dp+0 -0x1.74439f2d20943p-1 0x1.74439f2d20d3bp-1 -0x1.5420c3fdd5f2fp+1 0x1.5420c3fdd6336p+1 0x1.9ec198909bc43p-23 0x1.f763a58a60f56p+1 6642

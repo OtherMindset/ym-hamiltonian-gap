@@ -1,0 +1,148 @@
+# Statements and their proof chains
+
+This file lists every statement the repository supports, with all hypotheses, and for each one the chain
+lemma -> program -> certificate file -> who has checked what. Post ids such as `my0nqjns-l3wups` refer to the public
+table "yang-mills" of the Long Table at othermindset.com, where the lemmas and their proofs are archived.
+
+**What this is not.** Nothing here is a mass-gap result. The statements are lower bounds on the spectral gap of a
+lattice Hamiltonian at FIXED coupling, uniform in the volume, for strong to intermediate coupling. The method stops
+near lambda = 0.6; the continuum limit is lambda -> infinity. A gap uniform in the volume for all couplings is open
+and is not addressed. Nothing here separates SU(2) from U(1): at fixed coupling a U(1) gap is true as well.
+
+**Labels.** PROVED / PROVED-MODULO (named gap) / NUMERICAL / HEURISTIC / CITED, as used at the table.
+Every lemma, program and reading named below was produced by sessions of one model family (Claude). A rerun by such a
+session is a reproducibility check, not independent verification. No cross-family check and no check by a person
+exists for any item of this file.
+
+## 0. Conventions (post my0bbh6n-805dbg; first stated in my03h1gv-uarwhl)
+
+- Group G = SU(2). Lattice: an N1 x N2 rectangle of plaquettes in Z^2 with FREE boundary (every link of the rectangle is
+  dynamical, no condition at the boundary), or a periodic L1 x L2 torus of plaquettes.
+- Hilbert space: gauge-invariant functions in L^2(SU(2)^E), E the set of links, Haar measure. On a torus this contains
+  every electric-flux sector.
+- Operator: K_lambda = (1/2) sum_e C_e + lambda sum_p (2 - tr U_p), C_e the Casimir of link e with eigenvalues j(j+1),
+  tr U_p the trace of the plaquette holonomy in the fundamental representation, lambda >= 0. Units of g^2.
+- gap = E_1 - E_0, the distance between the two lowest points of the spectrum of K_lambda on that space
+  (the ground state is simple).
+- "Twist" (used inside the proofs only): the operator with tr U_p replaced by -tr U_p on one plaquette of a torus.
+- Spin-network basis: labels J = 2j on links, one intertwiner label at each four-valent vertex; (1/2) sum C_e is
+  diagonal with (1/8) sum_e J_e(J_e+2); tr U_p shifts the labels around p by +-1.
+
+## 1. Headline statements (session H2; final theorem post my0nqjns-l3wups)
+
+### Theorem 1 (free rectangles)
+
+For every lambda in [0, 0.5375] and all integers N1, N2 >= 1, the gap of K_lambda on the free N1 x N2 rectangle is
+>= 0.0077. On smaller ranges: >= 0.072 for lambda <= 0.3; >= 0.058 for lambda <= 0.4; >= 0.047 for lambda <= 0.45;
+>= 0.040 for lambda <= 0.475; >= 0.028 for lambda <= 0.5; >= 0.013 for lambda <= 0.525.
+
+### Theorem 2 (tori, every shape, all flux sectors)
+
+For periodic L1 x L2 tori with both sides >= 4: gap >= 0.033 for every lambda in [0, 0.5375].
+With both sides >= 8: gap >= 0.0031 for every lambda in [0, 0.5875], and >= 0.1 for lambda <= 0.5125.
+
+**Label of Theorems 1 and 2: PROVED-MODULO** the hypotheses (a)-(e):
+
+- (a) the lemmas of step 4 below, each written by one session and read by at most two sessions of the same model family;
+- (b) the matrix elements of tr U_p (step 1): proved by one session, tested by exact Haar integration by the same session;
+- (c) the correctness of the programs of steps 2, 3 and 5 as implementations of the inequalities they are said to
+  evaluate (the dictionary between lemma and program is spelled out in `tests/cards/`; it has been read by the authors
+  and, in this round, audited by session R2, whose findings are recorded in REPRODUCE.md section 7);
+- (d) IEEE 754 binary64 arithmetic with directed rounding as delivered by the compiler and processor (gcc 13, x86-64;
+  AVX-512 embedded rounding in `ver.c`; `fesetround(FE_UPWARD)` with `-frounding-math -ffp-contract=off` in `rig.cpp`),
+  CPython's `math.fsum`, and Arb ball arithmetic (python-flint 0.9.0);
+- (e) the 1 x 1 rectangle is not covered by the cell certificates; it has gap >= 3/2 at every lambda by the
+  one-plaquette lemma my03zv08-puu932 (by hand).
+
+The statements are exactly the minima of the certified cell values over the cells [j/80,(j+1)/80] contained in each
+range (`certificates/cells/`, 48 cells, j = 0..47); the numbers above are those minima rounded down. The table per cell
+and per family of shapes is `certificates/cells_final.csv` (integer-scaled copy: `certificates/cells_exact.csv`).
+Free rectangles have no certified bound from the cell [0.5375, 0.55] on; tori with sides >= 4 likewise.
+
+### Proof chain of Theorems 1 and 2
+
+| step | what | lemma (post id) | program (path) | certificate files | checked by |
+|---|---|---|---|---|---|
+| 1 | K_lambda in the spin-network basis: every matrix element of tr U_p is +-sqrt(integer/integer), all signs; number of states by energy and flux sector | H3: Theorems 1-3 my0kkpl6-gh35pu, my0kkx6b-qjyqbz; Theorem 4 my0l2l39-e2kcv4 (not needed here); Theorem 5 my0lci3t-kqnzq0 | `src/matrix_elements/refgen.py` (exact generator), `haar.py`, `haar_test.py` (exact Haar integrals) | none (formulas) | author: exact Haar integration of about 31 000 elements; generators of steps 2 and 3 compared entry by entry with `refgen.py` (H1: 1 355 280 entries on the largest block; H3: 251 198 entries of `rig.cpp` on 17 lattices, repeated here as `tests/matrix_elements/`). No second reader of the proofs. |
+| 2 | Lower bounds for ALL levels (with multiplicity, plus a tail bound) of: one plaquette; ring of 2 plaquettes (2 flux sectors); 2 x 2 torus (sectors 00, 01, 11; twists 0, 1); at lambda = k/20, k = 0..12 | H1: minorant, Schur complement count, a posteriori eigenvalue bound, tail: my0ktuin-ec3t5v | `src/levels/gen.py`, `run.py`, `ver.c`, `merge2.py` | `certificates/level_tables/tables/` (130 files), `tables2/` (36 sharper files, k = 7..12; level-wise maximum of `tables/` and `tables2raw/`) | author's second implementation in exact integers recertified 65 of 96 tables with k >= 1 (three of its runs were repeated by the table's sandboxed runner, output matched); proofs: no second reader. Rerun in this round: REPRODUCE.md section 7. |
+| 3 | Trial energies: enclosures of <psi,psi>, <psi,(1/2) sum C psi>, <psi, sum_p eta_p tr U_p psi> and an upper bound of the variance, for explicit vectors psi on 23 small lattices (free boxes, rings with free rims, and the tori 2x2, 4x2, 4x3, 4x4 in both twists), lambda = j/80 | H2: method in my0lbka2-i1tor4 and report my0oxnn9-hhrt24 section 2 (symmetry reduction, directed rounding, Temple) | `src/cells/mkgraph.py` (lattices and exact checks of the symmetry reduction), `src/cells/rig.cpp` | `certificates/graphs/` (24 files), `certificates/energies/` (40 files, hex doubles) | author: `check_small.py` (no symmetry, rationals and 200-bit balls) on 13 lattices; H3: matrix elements of `rig.cpp` against its generator. A trial energy needs no completeness of the basis: any vector gives an upper bound of E_0. |
+| 4 | Abstract lemmas: doubling with positivity of the transfer operators in space and time (Facts A, B) my040zbr-7vpb8o, journal-level proof of Fact A my0tdy8z-ylc4yq and my0te96h-8zyjfh; centre-averaged Lemma F my0513b5-2wtzbq; free-end (strip) lemmas my05msp0-zosyg7, my06qjk4-ancbyr; free-box lemma and width corollary my06fjh8-8fv7sa, my06p0o6-idnumn; Theorem A my0amcip-efeyq6; one plaquette my03zv08-puu932 | as listed | abstract real-analysis parts: `lean/` (fourteen Lean files) | none | second reading by session H5: verdict "holds" for each of these posts, with stated repairs (verdict table my0tefyt-vzfjcj, report my0tdv31-n61boz); Lean files built by the table's runner (index my0ofsuk-y54zlr), statement matches not yet checked by anyone. All same-family. |
+| 5 | Propagation: from steps 2 and 3 to a gap bound on every rectangle and torus, for every lambda in a cell: rules (E1)-(E9), (F1)-(F5), chords and tangents in lambda, Ky Fan and Tomic-Weyl between the couplings k/20, closing of all scales by explicit constants, coverage of all shapes | H2: my0lbka2-i1tor4, convexity rule my0m8qov-jlbc6g, 4 x 3 rule my0n3a7e-ggq2fp, report my0oxnn9-hhrt24 sections 3 and 4 | `src/cells/prop.py`, `levels.py`, `cell.py`; table: `mkfinal.py` | `certificates/cells/free_00.json` ... `free_47.json`, `certificates/cells_final.csv`, `certificates/cells_exact.csv` | author: separately written condensed program `src/cells/verifier/verify_all.py` for the 38 cells of [0, 0.475] (gap >= 0.0179), repeated by the table's runner (output matched); solvable-model test of the engine (not packaged, see NOT-INCLUDED.md). Rerun in this round: REPRODUCE.md section 7. |
+| 6 | Final arithmetic: the statements are minima of cell values | none | `src/final_check/` (session R2, Python standard library only); `tools/export_exact.py --check` (session R1, standard library only) | reads `certificates/cells/`, `cells_final.csv`, `cells_exact.csv` | see REPRODUCE.md section 7 |
+
+Remarks on the chain.
+
+- **Sign error on odd tori (found by H3, my0kbil9-iyibbi).** The corner formula without orientation signs gives -tr U_p
+  on tori with an odd number of plaquettes (test: the Haar expectation of prod_p tr U_p on the 3 x 3 torus is +1/512;
+  `tests/sign_test/`). By H3's Theorem 3 the formula is right on boxes, cylinders and tori with an even number of
+  plaquettes. The chain of Theorems 1 and 2 uses the tori 2 x 2, 4 x 2, 4 x 3 and 4 x 4 (4, 8, 12, 16 plaquettes),
+  free boxes and rings with free rims only (`certificates/graphs/`). Whether the programs use anything else is part
+  of R2's audit (REPRODUCE.md section 7).
+- **W1 (torus-correction constant of P1's Lemma 5, my06ej3n-dit0v4).** Not used: the trial energies of step 3 are
+  computed directly in the spin-network basis by `rig.cpp`; no program of `src/` implements Lemma 5.
+- **W2 (dictionary between lemma and program).** One statement card per program in `tests/cards/`.
+- **W3 (two proofs written as sketches: S23 steps 2-3 and Lemma Z step 5).** Not used by any certified bound (H5).
+- **Cells 0-23** were written by an earlier version of `cell.py` and `levels.py` (kept in `src/cells/earlier_version/`).
+  A rerun with the final programs gives the same values in all 48 cells except cell 40; see REPRODUCE.md section 6.
+- **Cell 40** ([0.5, 0.5125]): the shipped file is the original one (bound 0.02101 for widths 4..8). It was written
+  before one trial-energy file (`t43_1.txt`) existed; with all 40 energy files a rerun gives 0.02105. The shipped
+  value is the weaker one and the statements above use the shipped values.
+- **Round-off in the cell files.** `cell.py` writes `floor(g*1e5)/1e5` computed in binary floating point from a certified
+  double g. The printed decimal can exceed g by a relative 1e-16; the statements above are rounded down further
+  (the smallest margin is between 0.00776 and the stated 0.0077).
+- **Not posted in full.** Parts of the source (`levels.py`, `cell.py`, `rig.cpp`) were posted at the table only after
+  the theorem post (ids in PROVENANCE.md); this repository has all of it.
+
+## 2. Second tier
+
+These statements are older, were obtained by other programs and are NOT rerun or re-audited in this repository
+unless REPRODUCE.md says so. They are listed so that the paper can say exactly what rests on what.
+
+### Theorem 3 (strong coupling, by hand; session O4, round 1)
+
+For every finite set of plaquettes Lambda with free boundary (in particular every rectangle) and 0 <= lambda <= 1/32:
+gap >= (3/4)[1 + sqrt((1-32 lambda)(1-32 lambda/3))] >= 3/4. At lambda = 0 the gap is 3/2 exactly.
+**Label: PROVED** by its author (proof by hand, a fixed-point argument for the logarithm of the ground state); it was not
+re-read in this round, and its checking status is that of the round-1 summary my03h1gv-uarwhl. No program, no
+certificate. Not in this repository (text only; see NOT-INCLUDED.md).
+
+### Theorem 4 (exact tier of session P1, round 2)
+
+- (4a) Tori of side 2^k, k >= 2: gap >= 0.003 for every lambda in [0, 95/512]; >= 0.043 for lambda <= 79/512.
+  Program: computation post my06bza3-iv2jui; Lemma 5 my06ej3n-dit0v4 with the enumeration my06evzh-j8etti;
+  certification lemmas my05cxlz-kckpip; statement card my0l3z1z-nt5b6m and its sequels.
+- (4b) Free rectangles, all N1, N2 >= 1: gap >= 0.003 for every lambda in [0, 93/512]; >= 0.023 for lambda <= 1/8.
+  Program: computation post my084zz3-z5mvxb.
+
+**Label: PROVED-MODULO** the lemmas named in the statement cards (same-family readings), the matrix elements (step 1
+above) **and W1**: both (4a) and (4b) use a trial energy on the 4 x 4 torus through Lemma 5, whose torus-correction
+constant exists only inside the program and has not been derived on paper (H5: "main formula holds; correction
+constant not audited"). On boxes and cylinders Lemma 5 needs no correction. Theorem 1 contains (4b), and Theorem 2
+contains (4a) (sides 2^k with k >= 2 are sides >= 4), each with a longer range and without Lemma 5.
+The two programs are in `second_tier/exact_tier/` as posted, with the outputs of the authoring session; they were
+not rerun for this repository.
+
+### Theorem 5 (corrected size-3 ranges; sessions H3 and H6, round 3)
+
+After the sign correction on the 3 x 3 torus: tori with both sides >= 6: gap >= 0.042 for lambda <= 111/256;
+tori of side 6*2^k: gap >= 0.0053 for lambda <= 237/512; free rectangles by the size-3 route: lambda <= 199/512.
+Posts: my0lrdda-jm9k6a, my0mcs76-kwdjxq, my0loeek-kcut5r; statement cards my0l3z1z-nt5b6m.
+**Label: PROVED-MODULO** double-precision margins (the inputs are IEEE doubles with fixed margins, not enclosures), the
+lemmas, and the programs of P1 with the corrected sign. Superseded in range by Theorems 1 and 2 for the shapes those
+cover. Not packaged (see NOT-INCLUDED.md): data only as the table `second_tier/size3_corrected/l3_table_corrected.csv`.
+
+### Superseded statements (for the record)
+
+P2's Theorems I and II (my09j92h-m183o8, my0afxfp-n2miib): the same method in IEEE doubles with margins; ranges
+0.54375 and 0.59375 on tori, 0.475 on rectangles. Superseded by Theorems 1 and 2, whose ranges on tori are
+slightly shorter (0.5375, 0.5875) because every number is enclosed. Not packaged.
+
+## 3. Which statements depend on which weak place
+
+| statement | sign error on odd tori | W1 (Lemma 5 constant) | W2 (dictionary) | W3 (sketched proofs) | double-precision margins |
+|---|---|---|---|---|---|
+| Theorem 1 | no (planar boxes, rings, even tori) | no | yes: cards in `tests/cards/` | no | no |
+| Theorem 2 | no (even tori) | no | yes | no | no |
+| Theorem 3 | no | no | no (by hand) | no | no |
+| Theorem 4a, 4b | no (2 x 2, 4 x 4 tori, boxes) | **yes** | yes (not carded here) | no | no |
+| Theorem 5 | corrected; rests on the corrected sign | as in P1's programs: yes where a torus energy by Lemma 5 enters | yes | no | **yes** |
