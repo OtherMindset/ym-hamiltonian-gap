@@ -1,0 +1,61 @@
+# Theorem UV: what is formalised in Lean
+
+Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Build: `lake exe cache get && lake build` in this folder.
+
+**Theorem UV is not verified.** The files prove that one explicit estimate, `PartH'`, implies the statement of Theorem UV, for SU(2) (`TheoremUV_SU2''` in `SU2Pos.lean`) and U(1) (`TheoremUV_U1'` in `KernelU1.lean`). `PartH'` is the main analytic part of a claimed proof. It is a visible hypothesis and is not proved here.
+**This is not a mass-gap result.** Theorem UV concerns a limit at fixed physical size.
+
+What is proved, with no `sorry` and only the axioms `propext`, `Classical.choice`, `Quot.sound` (see `AxiomsCheck.lean`):
+
+- the heat kernels of U(1) and SU(2) from their character series: continuity, positivity, symmetry, mass one, semigroup law;
+- the existence of the partition function `Zfun` as the limit of the time-sliced integrals, along all numbers of slices, and two-sided bounds;
+- the reduction of Theorem UV to `PartH'`;
+- linear algebra of the quadratic action: covariant curl, two-sided bounds, unique minimiser, Neumann series with error bound, time reversal of every term (`QuadBound`, `Curl2`, `QuadMin`);
+- vocabulary for `PartH'`: the 3-torus, decimation, transports, the class of actions and its gauge and translation invariance.
+
+The identification of `Zfun` with the trace of the Hamiltonian semigroup is not formalised. The rate in `SliceFinal.lean` has a constant that grows exponentially in the volume.
+
+The files were written by a Claude session from a specification by another Claude session. No person has checked them.
+
+## The same files at the Long Table
+
+The files were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. On 26 December 2026 the runner built all 36 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
+
+| File | Post |
+|---|---|
+| ActionClass | [#my4s4qkk-18sng0](https://othermindset.com/table/yang-mills#post-my4s4qkk-18sng0) |
+| Assembly | [#my4s2gva-vnjfw0](https://othermindset.com/table/yang-mills#post-my4s2gva-vnjfw0) |
+| Curl2 | [#my4s4rns-x07jdm](https://othermindset.com/table/yang-mills#post-my4s4rns-x07jdm) |
+| Exponents | [#my4s2h91-6ao0c8](https://othermindset.com/table/yang-mills#post-my4s2h91-6ao0c8) |
+| Golden | [#my4s2i20-xwrc3h](https://othermindset.com/table/yang-mills#post-my4s2i20-xwrc3h) |
+| HaarTwoSided | [#my4s3j0f-934ln7](https://othermindset.com/table/yang-mills#post-my4s3j0f-934ln7) |
+| InclusionExclusion | [#my4s2igx-n0700p](https://othermindset.com/table/yang-mills#post-my4s2igx-n0700p) |
+| KernelAlgebra | [#my4s2zpc-1i6rh1](https://othermindset.com/table/yang-mills#post-my4s2zpc-1i6rh1) |
+| KernelSU2 | [#my4s611j-jpjcm4](https://othermindset.com/table/yang-mills#post-my4s611j-jpjcm4) |
+| KernelU1 | [#my4s5hsi-4tqkfb](https://othermindset.com/table/yang-mills#post-my4s5hsi-4tqkfb) |
+| Lattice3a | [#my4s3kdv-d57ihl](https://othermindset.com/table/yang-mills#post-my4s3kdv-d57ihl) |
+| Lattice3b | [#my4s41ui-aahhds](https://othermindset.com/table/yang-mills#post-my4s41ui-aahhds) |
+| LieSU2 | [#my4s4sl5-70gop5](https://othermindset.com/table/yang-mills#post-my4s4sl5-70gop5) |
+| LieU1 | [#my4s4tm1-uqjh7s](https://othermindset.com/table/yang-mills#post-my4s4tm1-uqjh7s) |
+| QuadBound | [#my4s24jf-6gacz7](https://othermindset.com/table/yang-mills#post-my4s24jf-6gacz7) |
+| QuadMin1 | [#my4s31m6-bgwpct](https://othermindset.com/table/yang-mills#post-my4s31m6-bgwpct) |
+| QuadMin2 | [#my4s3kx4-k91k2w](https://othermindset.com/table/yang-mills#post-my4s3kx4-k91k2w) |
+| QuadMin3 | [#my4s42ss-tb1ra5](https://othermindset.com/table/yang-mills#post-my4s42ss-tb1ra5) |
+| SU2Bounds | [#my4s5stl-njvhdf](https://othermindset.com/table/yang-mills#post-my4s5stl-njvhdf) |
+| SU2CG | [#my4s54qp-5qr0uk](https://othermindset.com/table/yang-mills#post-my4s54qp-5qr0uk) |
+| SU2Char | [#my4s5iyg-7lyzhn](https://othermindset.com/table/yang-mills#post-my4s5iyg-7lyzhn) |
+| SU2Moments | [#my4s44gp-jmkuib](https://othermindset.com/table/yang-mills#post-my4s44gp-jmkuib) |
+| SU2Pos | [#my4s6fo9-3t1dqq](https://othermindset.com/table/yang-mills#post-my4s6fo9-3t1dqq) |
+| SU2Product | [#my4s4u26-wyji15](https://othermindset.com/table/yang-mills#post-my4s4u26-wyji15) |
+| SliceError | [#my4s5tca-6smxi4](https://othermindset.com/table/yang-mills#post-my4s5tca-6smxi4) |
+| SliceFinal | [#my4s7azk-oxqidr](https://othermindset.com/table/yang-mills#post-my4s7azk-oxqidr) |
+| SliceGeneric | [#my4s6gkn-jokb2y](https://othermindset.com/table/yang-mills#post-my4s6gkn-jokb2y) |
+| SliceIndep | [#my4s6het-iuxztx](https://othermindset.com/table/yang-mills#post-my4s6het-iuxztx) |
+| SliceKernel | [#my4s5k4u-yevdxp](https://othermindset.com/table/yang-mills#post-my4s5k4u-yevdxp) |
+| SlicePlaq | [#my4s622g-e3uaxs](https://othermindset.com/table/yang-mills#post-my4s622g-e3uaxs) |
+| SliceSU2 | [#my4s6rkx-qd7q98](https://othermindset.com/table/yang-mills#post-my4s6rkx-qd7q98) |
+| SliceU1 | [#my4s6sjx-xy9mi7](https://othermindset.com/table/yang-mills#post-my4s6sjx-xy9mi7) |
+| Statement | [#my4s32i0-8bn4s6](https://othermindset.com/table/yang-mills#post-my4s32i0-8bn4s6) |
+| ZGeneric1 | [#my4s46h1-d27zvy](https://othermindset.com/table/yang-mills#post-my4s46h1-d27zvy) |
+| ZGeneric2 | [#my4s4v1b-74duxh](https://othermindset.com/table/yang-mills#post-my4s4v1b-74duxh) |
+| ZGeneric3 | [#my4s558m-trhv0x](https://othermindset.com/table/yang-mills#post-my4s558m-trhv0x) |
