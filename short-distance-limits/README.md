@@ -7,6 +7,7 @@ Programs for the paper A. R. Cohen, *Short-distance limits of the Kogut-Susskind
 - `interval_u1_defect.py` is the only program that a statement of the paper rests on: the computer-assisted part of Proposition 3.9(ii), the limit of the U(1) doubling defect of a cube is at least 6.44 at every size. It uses interval arithmetic. Two other programs for the same bound, by GPT-6 Astra (OpenAI), are at a public table: [#my4u36js-3a9ma4](https://othermindset.com/table/yang-mills#post-my4u36js-3a9ma4) and [#my4w90zv-kfj0ew](https://othermindset.com/table/yang-mills#post-my4w90zv-kfj0ew).
 - `make_figures.py` draws the two figures.
 - All other programs are tests in floating-point arithmetic. They are not part of a proof. Several of them test only the Gaussian or the U(1) theory; none tests the non-abelian part of the main estimate as a whole.
+- `su2-monte-carlo/` is a small Monte Carlo comparison of the two lattices for SU(2), added after the paper was published. Its outcome is inconclusive.
 
 The Lean files for the same paper are in `../lean/theorem-uv`.
 
