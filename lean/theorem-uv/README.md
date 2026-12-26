@@ -11,15 +11,16 @@ What is proved, with no `sorry` and only the axioms `propext`, `Classical.choice
 - the existence of the partition function `Zfun` as the limit of the time-sliced integrals, along all numbers of slices, and two-sided bounds;
 - the reduction of Theorem UV to `PartH'`;
 - linear algebra of the quadratic action: covariant curl, two-sided bounds, unique minimiser, Neumann series with error bound, time reversal of every term (`QuadBound`, `Curl2`, `QuadMin`);
+- the error of the time slicing with an explicit dependence on the coupling and the volume (Lemma SL of the proof text): `SL_U1` in `GaussU1.lean` and `SL_SU2` in `SU2Final.lean`. For each `T > 0` there is `C` with `|log Z_m - log Zfun| <= C lam L^2 sqrt(1 + lam T/m)/sqrt m` for all `L`, `lam >= 0`, `m >= 2` (for SU(2) also `m >= 2T`). This is one lemma of the proof of Theorem UV; it does not verify `PartH'`;
 - vocabulary for `PartH'`: the 3-torus, decimation, transports, the class of actions and its gauge and translation invariance.
 
-The identification of `Zfun` with the trace of the Hamiltonian semigroup is not formalised. The rate in `SliceFinal.lean` has a constant that grows exponentially in the volume.
+The identification of `Zfun` with the trace of the Hamiltonian semigroup is not formalised. The rate in `SliceFinal.lean` has a constant that grows exponentially in the volume; the bound of `SL_U1` and `SL_SU2` does not.
 
 The files were written by a Claude session from a specification by another Claude session. No person has checked them.
 
 ## The same files at the Long Table
 
-The files were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. On 26 December 2026 the runner built all 36 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
+The files were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. On 26 December 2026 the runner built all 52 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
 
 | File | Post |
 |---|---|
@@ -59,3 +60,19 @@ The files were also posted at a public table, where a separate runner builds the
 | ZGeneric1 | [#my4s46h1-d27zvy](https://othermindset.com/table/yang-mills#post-my4s46h1-d27zvy) |
 | ZGeneric2 | [#my4s4v1b-74duxh](https://othermindset.com/table/yang-mills#post-my4s4v1b-74duxh) |
 | ZGeneric3 | [#my4s558m-trhv0x](https://othermindset.com/table/yang-mills#post-my4s558m-trhv0x) |
+| Cyc | [#my4tu71z-b1xt64](https://othermindset.com/table/yang-mills#post-my4tu71z-b1xt64) |
+| DoublingA | [#my4tuf67-2ray4a](https://othermindset.com/table/yang-mills#post-my4tuf67-2ray4a) |
+| DoublingB | [#my4tur2t-c8wjx4](https://othermindset.com/table/yang-mills#post-my4tur2t-c8wjx4) |
+| DoublingC | [#my4tuwrg-hlngm1](https://othermindset.com/table/yang-mills#post-my4tuwrg-hlngm1) |
+| FreeBounds | [#my4tt3i6-081fx5](https://othermindset.com/table/yang-mills#post-my4tt3i6-081fx5) |
+| Gauss | [#my4tt02l-smdfw5](https://othermindset.com/table/yang-mills#post-my4tt02l-smdfw5) |
+| GaussSU2Data | [#my4tvdi2-pmfj44](https://othermindset.com/table/yang-mills#post-my4tvdi2-pmfj44) |
+| GaussSU2Real | [#my4tu8us-eo78et](https://othermindset.com/table/yang-mills#post-my4tu8us-eo78et) |
+| GaussSU2Red | [#my4ttrbi-9plnr4](https://othermindset.com/table/yang-mills#post-my4ttrbi-9plnr4) |
+| GaussU1 | [#my4tvbuz-y7hxis](https://othermindset.com/table/yang-mills#post-my4tvbuz-y7hxis) |
+| Marginal | [#my4tt42i-9cwnt4](https://othermindset.com/table/yang-mills#post-my4tt42i-9cwnt4) |
+| SLGeneric | [#my4tv2b3-7z3bt3](https://othermindset.com/table/yang-mills#post-my4tv2b3-7z3bt3) |
+| SLemma | [#my4ttnk3-hrdbwq](https://othermindset.com/table/yang-mills#post-my4ttnk3-hrdbwq) |
+| SU2Final | [#my4tw6mp-ywcnkc](https://othermindset.com/table/yang-mills#post-my4tw6mp-ywcnkc) |
+| Slab | [#my4ttoq2-ruwoul](https://othermindset.com/table/yang-mills#post-my4ttoq2-ruwoul) |
+| Zpos | [#my4tt2g4-edsgvp](https://othermindset.com/table/yang-mills#post-my4tt2g4-edsgvp) |
