@@ -38,6 +38,8 @@ checked; without it the range of the rectangle bound would end at lambda = 0.525
 | `PROVENANCE.md` | for every file: original path, authoring session, post id, SHA-256 of original and packaged file, reason for any difference |
 | `NOT-INCLUDED.md` | what is left out, why, and how to regenerate it |
 | `LICENSING.md` | which licence covers which files: MIT for the programs (`LICENSE`), CC BY 4.0 for data and documentation (`LICENSE-CC-BY-4.0`) |
+| `lean/theorem-uv/` | Lean files for a later paper, on limits at fixed physical size (doi:10.5281/zenodo.25665337); see the README there for what is and is not proved |
+| `short-distance-limits/` | programs behind the numbers and figures of the same later paper; not part of the bounds above |
 | `run_chain.sh` | the certified chain in resumable steps (`./run_chain.sh check` or `./run_chain.sh full`) |
 | `src/levels/` | level tables: lower bounds for all levels of three small lattices (programs of session H1) |
 | `src/cells/` | graph files, trial energies with directed rounding, propagation to all volumes (programs of session H2) |

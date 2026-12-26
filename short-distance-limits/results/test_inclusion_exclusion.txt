@@ -1,0 +1,4 @@
+T2 [(True, 8, 8), (True, 144, 144), (True, 320, 320)]
+U1 exponent of g: 1.0 = dim G 1
+SU2 exponent of g: 3.0 = dim G 3
+D8 one direction True

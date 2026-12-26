@@ -1,0 +1,4 @@
+N 2 energy per layer of cells ['1.22e+01', '1.11e-02', '6.33e-05', '4.25e-07', '3.30e-09'] ratios [1101.5, 174.7, 148.7, 129.1] cg 0 0s max line sum 3.1e-04
+N 3 energy per layer of cells ['2.33e+01', '2.28e-02', '1.58e-04', '1.45e-06', '1.61e-08'] ratios [1022.1, 144.4, 108.7, 90.1] cg 0 0s max line sum 3.8e-04
+N 4 energy per layer of cells ['2.98e+01', '3.60e-02', '3.39e-04', '4.34e-06', '6.69e-08'] ratios [827.6, 106.2, 78.1, 64.9] cg 0 1s max line sum 3.6e-04
+N 6 energy per layer of cells ['6.38e+01', '9.97e-02', '1.34e-03', '2.49e-05'] ratios [639.2, 74.2, 53.9] cg 0 2s max line sum 3.8e-04

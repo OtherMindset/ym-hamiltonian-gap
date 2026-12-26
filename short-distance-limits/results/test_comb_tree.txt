@@ -1,0 +1,8 @@
+{'N': 2, 'cells': (1, 1, 1), 'free': 23, 'min_eig': 0.266483, 'lower': 0.0034722, 'maxarea': 4, 'bound': 12, 'LP': 4.0}
+{'N': 3, 'cells': (1, 1, 1), 'free': 76, 'min_eig': 0.066607, 'lower': 0.0004572, 'maxarea': 12, 'bound': 27, 'LP': 9.0}
+{'N': 4, 'cells': (1, 1, 1), 'free': 171, 'min_eig': 0.025335, 'lower': 0.0001085, 'maxarea': 24, 'bound': 48, 'LP': 14.0}
+{'N': 5, 'cells': (1, 1, 1), 'free': 320, 'min_eig': 0.012024, 'lower': 3.56e-05, 'maxarea': 40, 'bound': 75, 'LP': 18.0}
+{'N': 6, 'cells': (1, 1, 1), 'free': 535, 'min_eig': 0.006549, 'lower': 1.43e-05, 'maxarea': 60, 'bound': 108, 'LP': None}
+{'N': 2, 'cells': (2, 2, 1), 'free': 80, 'min_eig': 0.256668, 'lower': 0.0034722, 'maxarea': 4, 'bound': 12, 'LP': 4.0}
+{'N': 3, 'cells': (2, 2, 1), 'free': 272, 'min_eig': 0.06414, 'lower': 0.0004572, 'maxarea': 12, 'bound': 27, 'LP': 9.0}
+{'N': 8, 'cells': (1, 1, 1), 'free': 1211, 'min_eig': 0.002513, 'lower': 3.4e-06, 'maxarea': 112, 'bound': 192, 'LP': None}

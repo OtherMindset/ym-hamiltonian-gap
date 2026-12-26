@@ -1,0 +1,57 @@
+x 3.0 limit 10.80738
+  n=  3 defect=11.799924  n^2*(diff)=8.9329
+  n=  4 defect=11.335200  n^2*(diff)=8.4451
+  n=  5 defect=11.109426  n^2*(diff)=7.5511
+  n=  7 defect=10.940741  n^2*(diff)=6.5347
+  n=  8 defect=10.905995  n^2*(diff)=6.3114
+  n= 11 defect=10.857128  n^2*(diff)=6.0195
+  n= 13 defect=10.842518  n^2*(diff)=5.9383
+  n= 16 defect=10.830318  n^2*(diff)=5.8722
+  n= 17 defect=10.827649  n^2*(diff)=5.8579
+  n= 23 defect=10.818360  n^2*(diff)=5.8084
+  n= 29 defect=10.814261  n^2*(diff)=5.7868
+  n= 31 defect=10.813397  n^2*(diff)=5.7823
+  n= 32 defect=10.813025  n^2*(diff)=5.7803
+  n= 37 defect=10.811597  n^2*(diff)=5.7728
+  n= 64 defect=10.808786  n^2*(diff)=5.7581
+  n= 97 defect=10.807992  n^2*(diff)=5.7539
+x 7.9 limit 6.447997
+  n=  3 defect=7.440540  n^2*(diff)=8.9329
+  n=  4 defect=6.975817  n^2*(diff)=8.4451
+  n=  5 defect=6.750042  n^2*(diff)=7.5511
+  n=  7 defect=6.581357  n^2*(diff)=6.5347
+  n=  8 defect=6.546612  n^2*(diff)=6.3114
+  n= 11 defect=6.497745  n^2*(diff)=6.0195
+  n= 13 defect=6.483135  n^2*(diff)=5.9383
+  n= 16 defect=6.470935  n^2*(diff)=5.8722
+  n= 17 defect=6.468266  n^2*(diff)=5.8579
+  n= 23 defect=6.458977  n^2*(diff)=5.8084
+  n= 29 defect=6.454877  n^2*(diff)=5.7868
+  n= 31 defect=6.454013  n^2*(diff)=5.7823
+  n= 32 defect=6.453641  n^2*(diff)=5.7803
+  n= 37 defect=6.452213  n^2*(diff)=5.7728
+  n= 64 defect=6.449402  n^2*(diff)=5.7581
+  n= 97 defect=6.448608  n^2*(diff)=5.7539
+x 25.0 limit 9.575564
+  n=  3 defect=10.568108  n^2*(diff)=8.9329
+  n=  4 defect=10.103384  n^2*(diff)=8.4451
+  n=  5 defect=9.877610  n^2*(diff)=7.5511
+  n=  7 defect=9.708925  n^2*(diff)=6.5347
+  n=  8 defect=9.674180  n^2*(diff)=6.3114
+  n= 11 defect=9.625312  n^2*(diff)=6.0195
+  n= 13 defect=9.610702  n^2*(diff)=5.9383
+  n= 16 defect=9.598503  n^2*(diff)=5.8722
+  n= 17 defect=9.595834  n^2*(diff)=5.8579
+  n= 23 defect=9.586544  n^2*(diff)=5.8084
+  n= 29 defect=9.582445  n^2*(diff)=5.7868
+  n= 31 defect=9.581581  n^2*(diff)=5.7823
+  n= 32 defect=9.581209  n^2*(diff)=5.7803
+  n= 37 defect=9.579781  n^2*(diff)=5.7728
+  n= 64 defect=9.576970  n^2*(diff)=5.7581
+  n= 97 defect=9.576176  n^2*(diff)=5.7539
+3:5:7 x 1 13.580846
+3:5:7 x 2 12.398509
+3:5:7 x 3 12.219307
+3:5:7 x 5 12.139149
+3:5:7 x 7 12.118058
+3:5:7 x 11 12.105171

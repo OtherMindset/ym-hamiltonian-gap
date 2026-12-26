@@ -1,0 +1,4 @@
+U1 new sup = 1.1209
+U1 old sup = 7.9992
+SU2 new sup = 0.2802
+SU2 old sup = 1.9999

@@ -1,0 +1,11 @@
+rho=2: least eig of H=0.3910 (bound 1/(4 rho^2)=0.0625), max |y_e| for |F|<=1: 1.000 (bound rho=2), max # of y in a curvature=4, rank of dec on free coords=81 of 81
+   (M8) pi(iota(h))=h: True  |y|_max/|h|_max= 1.39  tree links zero: True
+   without noise: rank of pi = 24 of 28
+rho=4: least eig of H=0.1396 (bound 1/(4 rho^2)=0.0156), max |y_e| for |F|<=1: 1.000 (bound rho=4), max # of y in a curvature=4, rank of dec on free coords=81 of 81
+   (M8) pi(iota(h))=h: True  |y|_max/|h|_max= 1.71  tree links zero: True
+   without noise: rank of pi = 28 of 28
+rho=8: least eig of H=0.0494 (bound 1/(4 rho^2)=0.0039), max |y_e| for |F|<=1: 6.000 (bound rho=8), max # of y in a curvature=4, rank of dec on free coords=54 of 54
+   (M8) pi(iota(h))=h: True  |y|_max/|h|_max= 1.76  tree links zero: True
+   without noise: rank of pi = 28 of 28
+decay in space, source direction 1 ['2.57e-01', '1.89e-01', '6.17e-02', '2.79e-02']
+decay in space, source direction 3 ['2.72e-01', '2.79e-01', '3.35e-02', '4.30e-03']

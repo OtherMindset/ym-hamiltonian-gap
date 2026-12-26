@@ -1,0 +1,11 @@
+hermitian 1.5947981678307121e-15 even part real symmetric: 0.0
+form of m_sym = inversion average of form of m: 0.0  generic asymmetry 22.74761271868683
+antiperiodic consistency 7.105427357601002e-15
+B2 toy: least eigenvalue C'=0: -2.477  C'=1: 1.0
+K1 TV/g 0.844
+K1 TV/g 0.846
+K1 TV/g 1.373
+K3 t 0.4 shift/t^2 0.001 (<= |o|_2 = 0.864 )
+K3 t 0.2 shift/t^2 0.001 (<= |o|_2 = 0.864 )
+K3 t 0.1 shift/t^2 0.001 (<= |o|_2 = 0.864 )
+I2: E_n=n j: masses escape; transform at T: [np.float64(1.58198), np.float64(1.00678), np.float64(1.0)] -> 1 (one eigenvalue left)

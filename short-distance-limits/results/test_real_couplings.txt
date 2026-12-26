@@ -1,0 +1,16 @@
+one limit: rows = sqrt(lambda), columns = boxes
+10.3 [np.float64(2.3756), np.float64(10.23068), np.float64(2.44399)]
+23.7 [np.float64(2.29747), np.float64(6.38423), np.float64(2.6198)]
+50.0 [np.float64(2.29784), np.float64(6.06222), np.float64(2.53224)]
+111.1 [np.float64(2.26927), np.float64(6.34818), np.float64(2.52375)]
+257.77 [np.float64(2.29609), np.float64(6.33243), np.float64(2.53408)]
+600.1 [np.float64(2.29617), np.float64(6.33924), np.float64(2.52756)]
+1200.9 [np.float64(2.2988), np.float64(6.34798), np.float64(2.529)]
+s 40 delta 0.1 (differences after removing const*sites)/delta [np.float64(-1.1118), np.float64(-1.7405)]
+s 40 delta 0.01 (differences after removing const*sites)/delta [np.float64(-1.1357), np.float64(-1.7788)]
+s 40 delta 0.001 (differences after removing const*sites)/delta [np.float64(-1.1382), np.float64(-1.7828)]
+s 160 delta 0.1 (differences after removing const*sites)/delta [np.float64(-1.1076), np.float64(-1.7379)]
+s 160 delta 0.01 (differences after removing const*sites)/delta [np.float64(-1.1314), np.float64(-1.7761)]
+s 160 delta 0.001 (differences after removing const*sites)/delta [np.float64(-1.1338), np.float64(-1.7801)]
+first step 0.301 <0.5;  eta_1 0.464549 >0.46; S(c) first step 4 n1 x= 0.000202 <0.2
+stability: n1-3eps-3n= 4.2499625e-05 > n1/2= 2.5e-05 ; g_0 term 1/2-3eps-3n>n1/2 True

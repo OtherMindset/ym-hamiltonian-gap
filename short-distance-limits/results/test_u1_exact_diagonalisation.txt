@@ -1,0 +1,4 @@
+lam 4.0 M 9 E0 9.278377677820053 harmonic 9.65685424949238 with first order 9.292577554195743
+  flux energies E(a,b)-E(0,0): (1,0),(1,1),(2,0): [np.float64(0.5), np.float64(1.0), np.float64(2.0)] free formula .5,1,2;  first oscillator gap 5.196385358580306 free 5.656854249492381 0.3 s
+lam 16.0 M 11 E0 18.94273891985431 harmonic 19.31370849898476 with first order 18.94943180368812
+  flux energies E(a,b)-E(0,0): (1,0),(1,1),(2,0): [np.float64(0.5), np.float64(1.0), np.float64(2.0)] free formula .5,1,2;  first oscillator gap 10.871743422668604 free 11.313708498984761 0.6 s

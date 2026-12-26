@@ -1,0 +1,8 @@
+8 L^3 sup|C_tor-C_inf| (half box) 0.5310415317176016 first-order coefficient V*(3/12)(C(0)^2 diff) -0.1726173848986008
+16 L^3 sup|C_tor-C_inf| (half box) 0.5528772880062323 first-order coefficient V*(3/12)(C(0)^2 diff) -0.171648023007549
+32 L^3 sup|C_tor-C_inf| (half box) 0.5679667887248319 first-order coefficient V*(3/12)(C(0)^2 diff) -0.17140080625540577
+64 L^3 sup|C_tor-C_inf| (half box) 0.5763791769230879 first-order coefficient V*(3/12)(C(0)^2 diff) -0.1713025375174766
+128 L^3 sup|C_tor-C_inf| (half box) 0.5799973289676976 first-order coefficient V*(3/12)(C(0)^2 diff) -0.17099415976554155
+r^3 C(r,0) -0.06228672546822284; r^3 C(r,0) -0.05754274533922006; r^3 C(r,0) -0.05657741689333502; r^3 C(r,0) -0.05636099485105255; r^3 C(r,0) -0.05641279820370064; 
+q 2 [(8, np.float64(-0.1206)), (16, np.float64(-0.12065)), (32, np.float64(-0.12046)), (64, np.float64(-0.11881))]
+q 4 [(8, np.float64(-0.14417)), (16, np.float64(-0.14397)), (32, np.float64(-0.14364)), (64, np.float64(-0.14164))]

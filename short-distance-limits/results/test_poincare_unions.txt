@@ -1,0 +1,21 @@
+one cell                     N=2 dim ker=7 gauge=7  N^2*lambda_min=6.202
+one cell                     N=3 dim ker=32 gauge=32  N^2*lambda_min=5.962
+one cell                     N=4 dim ker=81 gauge=81  N^2*lambda_min=5.624
+one cell                     N=5 dim ker=160 gauge=160  N^2*lambda_min=5.342
+annulus (8 cells)            N=2 dim ker=48 gauge=48  N^2*lambda_min=5.740
+annulus (8 cells)            N=3 dim ker=224 gauge=224  N^2*lambda_min=5.302
+annulus (8 cells)            N=4 dim ker=576 gauge=576  N^2*lambda_min=4.863
+two cells, common edge       N=2 dim ker=14 gauge=14  N^2*lambda_min=6.202
+two cells, common edge       N=3 dim ker=64 gauge=64  N^2*lambda_min=5.962
+two cells, common edge       N=4 dim ker=162 gauge=162  N^2*lambda_min=5.624
+two cells, common edge       N=5 dim ker=320 gauge=320  N^2*lambda_min=5.342
+two cells, common vertex     N=2 dim ker=14 gauge=14  N^2*lambda_min=6.202
+two cells, common vertex     N=3 dim ker=64 gauge=64  N^2*lambda_min=5.962
+two cells, common vertex     N=4 dim ker=162 gauge=162  N^2*lambda_min=5.624
+two cells, common vertex     N=5 dim ker=320 gauge=320  N^2*lambda_min=5.342
+staircase                    N=2 dim ker=25 gauge=25  N^2*lambda_min=5.817
+staircase                    N=3 dim ker=116 gauge=116  N^2*lambda_min=5.414
+staircase                    N=4 dim ker=297 gauge=297  N^2*lambda_min=5.005
+staircase                    N=5 dim ker=592 gauge=592  N^2*lambda_min=4.687
+shell (3^3 minus centre)     N=2 dim ker=134 gauge=134  N^2*lambda_min=5.309
+shell (3^3 minus centre)     N=3 dim ker=640 gauge=640  N^2*lambda_min=4.723

@@ -1,0 +1,2 @@
+block e_c for r=1..4: [np.float64(13.0089527), np.float64(13.00493065), np.float64(13.0059066), np.float64(13.00587599)] | differences to r=4: ['3.08e-03', '9.45e-04', '3.06e-05']
+noise e_c for r=1..4: [np.float64(64.86355406), np.float64(64.85663122), np.float64(64.85658856), np.float64(64.85658839)] | differences to r=4: ['6.97e-03', '4.28e-05', '1.76e-07']

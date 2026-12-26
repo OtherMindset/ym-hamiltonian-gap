@@ -1,0 +1,10 @@
+E1 sup_n n*binom(4n,n)/(3n+1)/(4e)^n = 0.09196986029286061
+S(c) max|mu/ga-1| on |x|<=B: 9.761895736204451e-10  on |x|<=2B: 1.0  tails 1.9725677625492386e-09 9.963784468538115e-10
+L(i) N 8 log_N action (example) 8.567  log_N worst case 15.757  ratio action/(N^10/2) 0.1016
+L(i) N 16 log_N action (example) 8.873  log_N worst case 15.005  ratio action/(N^10/2) 0.0879
+L(i) N 32 log_N action (example) 9.087  log_N worst case 14.578  ratio action/(N^10/2) 0.0845
+L(i) N 64 log_N action (example) 9.237  log_N worst case 14.304  ratio action/(N^10/2) 0.0836
+K3 exact |h1|^2 = 0.1769 MC [0.171 0.171]
+K3 non-invariant o: shift/t (linear term survives) 0.082 h= 0.083
+E5: 1-(1-p)^#: p=1e-6,#=1e4,1e6,1e8: [0.01, 0.6321, 1.0]
+D4(iv) toy |x-y| at distance 0,10,20,30: ['1.7e+00', '2.1e-04', '6.1e-07', '2.2e-10']
