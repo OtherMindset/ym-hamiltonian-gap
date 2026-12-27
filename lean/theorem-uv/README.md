@@ -15,8 +15,22 @@ What is proved, with no `sorry` and only the axioms `propext`, `Classical.choice
 - the error of the time slicing with an explicit dependence on the coupling and the volume (Lemma SL of the proof text): `SL_U1` in `GaussU1.lean` and `SL_SU2` in `SU2Final.lean`. For each `T > 0` there is `C` with `|log Z_m - log Zfun| <= C lam L^2 sqrt(1 + lam T/m)/sqrt m` for all `L`, `lam >= 0`, `m >= 2` (for SU(2) also `m >= 2T`). This is one lemma of the proof of Theorem UV; it does not verify `PartH'`;
 - the same lemma in the form the main estimate needs, with a constant uniform in `T` on compact intervals: `SL_module8_U1`, `SL_module8_SU2` (`SLModule8.lean`);
 - the reduction of `PartH'` to the statement `Hyp8cS`: `partH'_of_8c` and, for the two groups, `UV_U1_of_8c`, `UV_SU2_of_8c` (`Thm8c.lean`), by way of `partH'_of_8a` and `partH'_of_8b`;
-- Lemma 6.4 of the paper (gauge fixing and gluing for the linear problem) on the 3-torus, for an arbitrary finite set of cells: `gluing_final` in `Glue8.lean`, with the factor `log(2N)` where the paper has a power of the logarithm. It is stated for the boxes of the cells; the comparison with the closed cells of `Lattice3.lean` is not done, and the lemma is not yet used in the reduction. Its proof is in `Cube1` to `Cube5`, `Trace2`, `Orth` and `Glue1` to `Glue8`, and is shorter than the proof printed in the paper;
+- Section 6 of the paper (linear theory of one decimation), on 3-tori with at least 4 cells in each direction, for an arbitrary finite set of cells:
+  - Lemma 6.4, gauge fixing and gluing: `gluing_final` (`Glue8.lean`), with the factor `log(2N)` where the paper has a power of the logarithm;
+  - Lemma 6.5, decay: `decay65a` (`Decay5.lean`) and `cut65b` (`Cut5.lean`);
+  - Lemma 6.6, interpolation, minimiser and lower bound: `lemma66` (`Min6.lean`);
+  - Lemma 6.7, inclusion and exclusion: `InclusionExclusion.lean`;
+  - Lemma 6.8, locality: `lemma68i` (`Loc9.lean`) and `lemma68ii` (`Loc17.lean`);
+- Section 7 of the paper (the class of actions):
+  - Lemma 7.1, local terms: `lemma71` (`S7b9.lean`);
+  - Lemma 7.2, positivity on all plaquette functions: `lemma72` (`S7e22.lean`);
+  - Lemma 7.3, two algebraic facts: `lemma73a` (`S7f28.lean`) and `lemma73b_exists` (`S7f26.lean`);
+  - the operations on the data, in one lemma: `lemmaC`, `lemmaC_range` (`S7c22.lean`);
+  - Lemma 7.5, covariant Bianchi identity: `bianchi_norm` (`S7a5.lean`);
+  - Lemma 7.6, covariant positivity, for the standard paths: `lemma76`, `lemma76_finsum` (`S7d9.lean`);
 - vocabulary for `PartH'`: the 3-torus, decimation, transports, the class of actions and its gauge and translation invariance.
+
+The lemmas of Sections 6 and 7 are proved on finite tori or for fields of finite support, not on the infinite lattice; the version of Lemma 7.6 for unions of cells is not done. Many of the proofs are shorter than those printed in the paper. These lemmas are tools for the statements below; they are not yet used in the reduction, and none of the statements below follows from them alone.
 
 The identification of `Zfun` with the trace of the Hamiltonian semigroup is not formalised. The rate in `SliceFinal.lean` has a constant that grows exponentially in the volume; the bound of `SL_U1` and `SL_SU2` does not.
 
@@ -41,7 +55,7 @@ So the correct summary is: Theorem UV follows in Lean from `Hyp8cS`, which is no
 
 ## Check of this version
 
-On 27 December 2026 the session that wrote the files ran a full `lake build` (9150 jobs, no errors, peak memory 5.3 GB). `AxiomsCheck`, `AxiomsCheck16` and `AxiomsCheck17` print the axioms of the main results. The build was not repeated by anyone else.
+On 27 December 2026 the session that wrote the files ran a full `lake build` (9299 jobs, no errors, peak memory 5.7 GB in the largest of the runs of that day). `AxiomsCheck` and `AxiomsCheck16` to `AxiomsCheck21` print the axioms of the main results. The build was not repeated by anyone else.
 
 ## The first 52 posts at the Long Table
 

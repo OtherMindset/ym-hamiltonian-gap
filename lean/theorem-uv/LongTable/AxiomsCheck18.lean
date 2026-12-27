@@ -1,0 +1,24 @@
+import LongTable.Cut5
+open UVLean UVLean.Cube
+#print axioms UVLean.Cube.link_norm
+#print axioms UVLean.Cube.plaq_norm
+#print axioms UVLean.Cube.mem_linksOf
+#print axioms UVLean.Cube.mem_plaqsOf
+#print axioms UVLean.Cube.plaq_mult
+#print axioms UVLean.Cube.link_mult
+#print axioms UVLean.Cube.plaq_cover
+#print axioms UVLean.Cube.link_cover
+#print axioms UVLean.Cube.dst_cells
+#print axioms UVLean.Cube.ball_card
+#print axioms UVLean.Decay.alg65
+#print axioms UVLean.Decay.schur
+#print axioms UVLean.Decay.q_cs
+#print axioms UVLean.Cube.schur_hyp
+#print axioms UVLean.Cube.r_sum
+#print axioms UVLean.Cube.adm_weighted
+#print axioms UVLean.Cube.decay65a
+#print axioms UVLean.Cube.far_dst
+#print axioms UVLean.Cube.zeta_lip
+#print axioms UVLean.Cube.cell_cut
+#print axioms UVLean.Cube.ssum_sub
+#print axioms UVLean.Cube.cut65b
