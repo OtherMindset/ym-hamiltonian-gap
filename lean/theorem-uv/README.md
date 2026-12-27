@@ -3,6 +3,7 @@
 Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Build: `lake exe cache get && lake build` in this folder.
 
 **Theorem UV is not verified.** The files prove that one explicit estimate, `PartH'`, implies the statement of Theorem UV, for SU(2) (`TheoremUV_SU2''` in `SU2Pos.lean`) and U(1) (`TheoremUV_U1'` in `KernelU1.lean`). `PartH'` is the main analytic part of a claimed proof. It is a visible hypothesis and is not proved here.
+Since 27 December 2026 the files also reduce `PartH'` to eight named statements, listed below. None of the eight is proved.
 **This is not a mass-gap result.** Theorem UV concerns a limit at fixed physical size.
 
 What is proved, with no `sorry` and only the axioms `propext`, `Classical.choice`, `Quot.sound` (see `AxiomsCheck.lean`):
@@ -12,15 +13,39 @@ What is proved, with no `sorry` and only the axioms `propext`, `Classical.choice
 - the reduction of Theorem UV to `PartH'`;
 - linear algebra of the quadratic action: covariant curl, two-sided bounds, unique minimiser, Neumann series with error bound, time reversal of every term (`QuadBound`, `Curl2`, `QuadMin`);
 - the error of the time slicing with an explicit dependence on the coupling and the volume (Lemma SL of the proof text): `SL_U1` in `GaussU1.lean` and `SL_SU2` in `SU2Final.lean`. For each `T > 0` there is `C` with `|log Z_m - log Zfun| <= C lam L^2 sqrt(1 + lam T/m)/sqrt m` for all `L`, `lam >= 0`, `m >= 2` (for SU(2) also `m >= 2T`). This is one lemma of the proof of Theorem UV; it does not verify `PartH'`;
+- the same lemma in the form the main estimate needs, with a constant uniform in `T` on compact intervals: `SL_module8_U1`, `SL_module8_SU2` (`SLModule8.lean`);
+- the reduction of `PartH'` to the statement `Hyp8cS`: `partH'_of_8c` and, for the two groups, `UV_U1_of_8c`, `UV_SU2_of_8c` (`Thm8c.lean`), by way of `partH'_of_8a` and `partH'_of_8b`;
+- Lemma 6.4 of the paper (gauge fixing and gluing for the linear problem) on the 3-torus, for an arbitrary finite set of cells: `gluing_final` in `Glue8.lean`, with the factor `log(2N)` where the paper has a power of the logarithm. It is stated for the boxes of the cells; the comparison with the closed cells of `Lattice3.lean` is not done, and the lemma is not yet used in the reduction. Its proof is in `Cube1` to `Cube5`, `Trace2`, `Orth` and `Glue1` to `Glue8`, and is shorter than the proof printed in the paper;
 - vocabulary for `PartH'`: the 3-torus, decimation, transports, the class of actions and its gauge and translation invariance.
 
 The identification of `Zfun` with the trace of the Hamiltonian semigroup is not formalised. The rate in `SliceFinal.lean` has a constant that grows exponentially in the volume; the bound of `SL_U1` and `SL_SU2` does not.
 
 The files were written by a Claude session from a specification by another Claude session. No person has checked them.
 
-## The same files at the Long Table
+## What is not proved
 
-The files were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. On 26 December 2026 the runner built all 52 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
+`Hyp8cS` (in `Thm8c.lean`) asks for a choice of data that satisfies these eight statements, a bound on the parameters (`EnvOK`) and positivity of the scale factors `s`. Section numbers are those of the paper, doi:10.5281/zenodo.25665337.
+
+| Statement | File | Content |
+|---|---|---|
+| `S` | `Module8Stmts2` | one block step (Sections 6 to 8) |
+| `Sc` | `Module8Stmts2` | the block step depends on the data in a Lipschitz way |
+| `Lev1Data` | `Module8Stmts2` | the level-1 data of the two theories are close (Section 11) |
+| `E4` | `Module8b` | the starting measures have the required form (Section 9) |
+| `S0` | `Module8b` | the first block step |
+| `Na` | `Module8b` | the noise step |
+| `Rep` | `Module8b` | two forms of the level-1 action agree up to a constant per cell |
+| `Tgood2` | `Module8Stmts2` | large fields have small weight (Section 10) |
+
+So the correct summary is: Theorem UV follows in Lean from `Hyp8cS`, which is not proved.
+
+## Check of this version
+
+On 27 December 2026 the session that wrote the files ran a full `lake build` (9150 jobs, no errors, peak memory 5.3 GB). `AxiomsCheck`, `AxiomsCheck16` and `AxiomsCheck17` print the axioms of the main results. The build was not repeated by anyone else.
+
+## The first 52 posts at the Long Table
+
+The files listed here were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. The files added on 27 December 2026 are not posted there. On 26 December 2026 the runner built all 52 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
 
 | File | Post |
 |---|---|
