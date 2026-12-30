@@ -28,6 +28,15 @@ What is proved, with no `sorry` and only the axioms `propext`, `Classical.choice
   - the operations on the data, in one lemma: `lemmaC`, `lemmaC_range` (`S7c22.lean`);
   - Lemma 7.5, covariant Bianchi identity: `bianchi_norm` (`S7a5.lean`);
   - Lemma 7.6, covariant positivity, for the standard paths: `lemma76`, `lemma76_finsum` (`S7d9.lean`);
+- parts of a new proof of the block step (statement `S`, Section 8 of the paper), which differs from the printed proof. **The block step itself is not proved.** What is done, on finite 3-tori, under the hypotheses written in each statement:
+  - block coordinates and the push-forward of Haar measure: `B2_map` (`S8m9.lean`); the density of the block step as an integral over a linear space: `A5` (`S10j6.lean`), with bounded local remainders: `rt_bound` (`S10h5.lean`);
+  - decay of the Dirichlet problems in a box: `B1_gen_gauge` (`S11i6.lean`), `B2_grad` (`S11o2.lean`);
+  - the ordered factorisation of the Gaussian field, one cell after another, by a linear map of determinant 1: `det_Bmap` (`S11p6.lean`), with the energy estimate `C3_full` (`S11t2.lean`);
+  - the fibre integral as an explicit factor times an average over independent cells: `C4_asm` (`S11z1.lean`), `Eav_sForm_indep` (`S11fa2.lean`);
+  - the field strength of the background field: `B3_complete` (`S11bi6.lean`);
+  - the part of the integral outside the good fields, with an explicit factor whose smallness is a condition on the parameters: `C5_complete` (`S11x15.lean`);
+  - an abstract cluster estimate: `decay_lam` (`S9e9.lean`), `first_order_adj` (`S9e11.lean`);
+  - Gaussian lemmas for the key estimate: `G1` to `G5` (`S11w2`, `S11w3`, `S11s4`, `S11v6`, `S11v7`) and the algebraic identity `K1_alg` (`S11x1.lean`);
 - vocabulary for `PartH'`: the 3-torus, decimation, transports, the class of actions and its gauge and translation invariance.
 
 The lemmas of Sections 6 and 7 are proved on finite tori or for fields of finite support, not on the infinite lattice; the version of Lemma 7.6 for unions of cells is not done. Many of the proofs are shorter than those printed in the paper. These lemmas are tools for the statements below; they are not yet used in the reduction, and none of the statements below follows from them alone.
@@ -35,6 +44,10 @@ The lemmas of Sections 6 and 7 are proved on finite tori or for fields of finite
 The identification of `Zfun` with the trace of the Hamiltonian semigroup is not formalised. The rate in `SliceFinal.lean` has a constant that grows exponentially in the volume; the bound of `SL_U1` and `SL_SU2` does not.
 
 The files were written by a Claude session from a specification by another Claude session. No person has checked them.
+
+## What is missing for the block step `S`
+
+The sum over local terms that does not depend on the torus, the key estimate for the new local term, the quadratic part of the new action, the choice of the parameters, and the assembly.
 
 ## What is not proved
 
@@ -55,11 +68,11 @@ So the correct summary is: Theorem UV follows in Lean from `Hyp8cS`, which is no
 
 ## Check of this version
 
-On 27 December 2026 the session that wrote the files ran a full `lake build` (9299 jobs, no errors, peak memory 5.7 GB in the largest of the runs of that day). `AxiomsCheck` and `AxiomsCheck16` to `AxiomsCheck21` print the axioms of the main results. The build was not repeated by anyone else.
+On 30 December 2026 the session that wrote the files ran a full `lake build` (9577 jobs, no errors, peak memory 5.3 GB). The files `AxiomsCheck*.lean` print the axioms of the main results. The build was not repeated by anyone else.
 
 ## The first 52 posts at the Long Table
 
-The files listed here were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. The files added on 27 December 2026 are not posted there. On 26 December 2026 the runner built all 52 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
+The files listed here were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. The files added on 27 and 30 December 2026 are not posted there. On 26 December 2026 the runner built all 52 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
 
 | File | Post |
 |---|---|

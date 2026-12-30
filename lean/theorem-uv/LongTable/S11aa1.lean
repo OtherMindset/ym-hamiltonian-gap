@@ -1,0 +1,49 @@
+/- Reply 27, B3: the fine field `a^♯` of a coarse link field and its curl.  No `sorry`. -/
+import LongTable.S8b2
+import LongTable.S11a4
+import LongTable.Torus1
+
+open scoped Classical
+
+namespace UVLean
+namespace Lat3
+namespace Blk
+
+open Cube
+
+variable {n n' : Tor}
+
+/-- `a^♯(z,μ) = a_{(q,μ)}` if `r_μ = N−1` (`z = Nq + r`), `0` otherwise -/
+noncomputable def asharp (N : ℕ) (a : Link n → ℝ) : Link n' → ℝ := fun l =>
+  if rm N l.1 l.2 + 1 = N then a (cl N l) else 0
+
+/-- the curl of `a^♯` lives on the far corners and is the coarse curl of `a` -/
+theorem dT_asharp (N : ℕ) (hN : 0 < N) (h : ∀ i, n' i = N * n i) (hn : ∀ i, 0 < n i)
+    (a : Link n → ℝ) (z : Site n') (I : Fin 3) :
+    dT (asharp N a) (z, I) =
+      if rm N z (planeDirs I).1 + 1 = N ∧ rm N z (planeDirs I).2 + 1 = N then dT a (csS N z, I) else 0 := by
+  have hne := planeDirs_ne I
+  set μ := (planeDirs I).1 with hμ
+  set ν := (planeDirs I).2 with hν
+  have rmμ : rm N (shift ν z) μ = rm N z μ := by
+    rw [shift_rm N hN h hn]; simp [hne]
+  have rmν : rm N (shift μ z) ν = rm N z ν := by
+    rw [shift_rm N hN h hn]; simp [hne.symm]
+  have cμ := csS_shift N hN h hn μ z
+  have cν := csS_shift N hN h hn ν z
+  unfold dT
+  simp only [← hμ, ← hν]
+  simp only [asharp, cl, rmμ, rmν]
+  have lt1 : ∀ x, rm N z x < N := fun x => Nat.mod_lt _ hN
+  by_cases a1 : rm N z μ + 1 = N <;> by_cases b1 : rm N z ν + 1 = N
+  · have a' : ¬ (rm N z μ + 1 < N) := by omega
+    have b' : ¬ (rm N z ν + 1 < N) := by omega
+    simp only [a1, b1, and_self, if_true, cμ, cν, a', b', if_false]
+    simp only [lt_self_iff_false, ite_false]
+  · have b' : (rm N z ν + 1 < N) := by have := lt1 ν; omega
+    simp only [a1, b1, and_false, if_true, if_false, cν, b']
+    ring
+  · have a' : (rm N z μ + 1 < N) := by have := lt1 μ; omega
+    simp only [a1, b1, false_and, if_true, if_false, cμ, a']
+    ring
+  · simp [a1, b1]
