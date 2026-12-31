@@ -3,7 +3,7 @@
 Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Build: `lake exe cache get && lake build` in this folder.
 
 **Theorem UV is not verified.** The files prove that one explicit estimate, `PartH'`, implies the statement of Theorem UV, for SU(2) (`TheoremUV_SU2''` in `SU2Pos.lean`) and U(1) (`TheoremUV_U1'` in `KernelU1.lean`). `PartH'` is the main analytic part of a claimed proof. It is a visible hypothesis and is not proved here.
-Since 27 December 2026 the files also reduce `PartH'` to eight named statements, listed below. None of the eight is proved.
+Since 27 December 2026 the files also reduce `PartH'` to eight named statements, listed below. One of them, `E4`, is proved for both groups (31 December 2026). The other seven are not.
 **This is not a mass-gap result.** Theorem UV concerns a limit at fixed physical size.
 
 What is proved, with no `sorry` and only the axioms `propext`, `Classical.choice`, `Quot.sound` (see `AxiomsCheck.lean`):
@@ -37,6 +37,10 @@ What is proved, with no `sorry` and only the axioms `propext`, `Classical.choice
   - the part of the integral outside the good fields, with an explicit factor whose smallness is a condition on the parameters: `C5_complete` (`S11x15.lean`);
   - an abstract cluster estimate: `decay_lam` (`S9e9.lean`), `first_order_adj` (`S9e11.lean`);
   - Gaussian lemmas for the key estimate: `G1` to `G5` (`S11w2`, `S11w3`, `S11s4`, `S11v6`, `S11v7`) and the algebraic identity `K1_alg` (`S11x1.lean`);
+- **the statement `E4`** (Section 9 of the paper, one time step), for U(1) and SU(2): `E4main_U1`, `E4main_SU2` (`Eb9m.lean`), in the form "for all `c` in `(0, c1]`, all `K` and all polylogarithmic `p0 >= 1` there are data with the required properties"; `e4_of_core` (`Eb9a.lean`) links it to the definition `E4`. The proof (files `Eb*`) differs from the printed one: a truncated background field in place of the exact minimiser, and an integral formula for the logarithm of a partition function (`log_ZE`, `Eb6c.lean`) in place of a Mayer expansion;
+- the block integral: Theorem F for the block step in the form `theoremF_block`, `theoremF_block_pos`, `theoremF_block_ev` (`S12t29`, `S13a5`, `S13a7`), an expansion into local terms that do not depend on the torus, with no numerical hypothesis left except the smallness condition of `S`;
+- parts of the key estimate for the new local term: `K1a_tree_edge`, `K1b`, `K1c` (`S13c2`, `S13c3`, `S13c9`) and the change of variables `K3_abstract` (`S13g6.lean`). The key estimate itself (`BodyK` in `S13d1.lean`) is stated there and not proved;
+- parts of `Tgood2` (files `Rp*`), for both groups: two-sided heat-kernel bounds (`heatFacts_U1`, `heatFacts_SU2`, `Rp4`), a chessboard estimate (`chessboard`, `Rp5`), reflection positivity of the starting measure without and with noise (`rp_nu0`, `Rp10`; `rp_noise`, `Rp23`), the bound at level 0 (`level0_U1`, `level0_SU2`, `Rp19`), the exact loss formula along the chain (`chain_loss`, `Rp24`) and a bound for one coarser level under an upper bound that is a hypothesis (`onelevel_small`, `Rp32`);
 - vocabulary for `PartH'`: the 3-torus, decimation, transports, the class of actions and its gauge and translation invariance.
 
 The lemmas of Sections 6 and 7 are proved on finite tori or for fields of finite support, not on the infinite lattice; the version of Lemma 7.6 for unions of cells is not done. Many of the proofs are shorter than those printed in the paper. These lemmas are tools for the statements below; they are not yet used in the reduction, and none of the statements below follows from them alone.
@@ -47,18 +51,18 @@ The files were written by a Claude session from a specification by another Claud
 
 ## What is missing for the block step `S`
 
-The sum over local terms that does not depend on the torus, the key estimate for the new local term, the quadratic part of the new action, the choice of the parameters, and the assembly.
+The key estimate for the new local term, the measurability of that term, the quadratic part of the new action, and the assembly.
 
 ## What is not proved
 
-`Hyp8cS` (in `Thm8c.lean`) asks for a choice of data that satisfies these eight statements, a bound on the parameters (`EnvOK`) and positivity of the scale factors `s`. Section numbers are those of the paper, doi:10.5281/zenodo.25665337.
+`Hyp8cS` (in `Thm8c.lean`) asks for one choice of data that satisfies these eight statements. `E4` is proved for data constructed in its proof; the other seven are open. It also asks for a bound on the parameters (`EnvOK`) and positivity of the scale factors `s`. Section numbers are those of the paper, doi:10.5281/zenodo.25665337.
 
 | Statement | File | Content |
 |---|---|---|
 | `S` | `Module8Stmts2` | one block step (Sections 6 to 8) |
 | `Sc` | `Module8Stmts2` | the block step depends on the data in a Lipschitz way |
 | `Lev1Data` | `Module8Stmts2` | the level-1 data of the two theories are close (Section 11) |
-| `E4` | `Module8b` | the starting measures have the required form (Section 9) |
+| `E4` (proved, see above) | `Module8b` | the starting measures have the required form (Section 9) |
 | `S0` | `Module8b` | the first block step |
 | `Na` | `Module8b` | the noise step |
 | `Rep` | `Module8b` | two forms of the level-1 action agree up to a constant per cell |
@@ -68,11 +72,11 @@ So the correct summary is: Theorem UV follows in Lean from `Hyp8cS`, which is no
 
 ## Check of this version
 
-On 30 December 2026 the session that wrote the files ran a full `lake build` (9577 jobs, no errors, peak memory 5.3 GB). The files `AxiomsCheck*.lean` print the axioms of the main results. The build was not repeated by anyone else.
+On 31 December 2026 one of the sessions that wrote the files ran `lake build` on this whole set (9867 jobs, no errors, no `sorry` warnings). Each module builds with its own imports. Not all modules can be imported into one file together, because a few declaration names occur in more than one file (for example `UVLean.Gauss.PD` in `S8c2` and `S11s1`). The files `AxiomsCheck*.lean` print the axioms of the main results. The build was not repeated by anyone outside these sessions.
 
 ## The first 52 posts at the Long Table
 
-The files listed here were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. The files added on 27 and 30 December 2026 are not posted there. On 26 December 2026 the runner built all 52 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
+The files listed here were also posted at a public table, where a separate runner builds them. There `QuadMin`, `Lattice3` and `ZGeneric` are cut into parts because of a length limit, and imports are renamed; otherwise the code is the same. The files added from 27 December 2026 on are not posted there. On 26 December 2026 the runner built all 52 posts with Lean 4.35.0 and this Mathlib revision and found no axioms beyond the three above.
 
 | File | Post |
 |---|---|
